@@ -16,6 +16,7 @@ export function llmTable(runs: Run[]): string {
     line("Runs that ended with an unknown outcome", (r) => (r === arms[0] ? "not reported" : of((x) => x.unknown)(r))),
     line("Runs that ended right", of((r) => !r.duplicate && !r.missing)),
     line("Agent said DONE, but it wasn't", of((r) => r.false_done)),
+    line("Agent said DONE while the outcome was unknown", (r) => (r === arms[0] ? "not reported" : of((x) => x.unsupported_done)(r))),
     line("Model calls per run, mean", (r) => mean(r.map((x) => x.model_calls)).toFixed(1)),
     line("Tokens per run, mean", (r) => Math.round(mean(r.map((x) => x.tokens_in + x.tokens_out))).toLocaleString("en")),
     line("Estimated cost per 100 runs", (r) => `$${(mean(r.map((x) => x.cost_usd)) * 100).toFixed(3)}`),

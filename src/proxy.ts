@@ -20,7 +20,7 @@ const own: Tool[] = [
   },
   {
     name: "chronicle_request_repeat",
-    description: "Ask a person to approve a second, separate effect that looks the same as one already done. Sends nothing by itself.",
+    description: "Use only after another tool answered that a request was already done, and only if a second, separate effect is really needed. Asks a person to approve it. Sends nothing by itself. To carry out a request for the first time, call the normal tool: a repeat is recognised and is not sent twice.",
     inputSchema: { type: "object", properties: { tool: { type: "string" }, arguments: { type: "object" }, reason: { type: "string" } }, required: ["tool", "arguments", "reason"] },
     annotations: { readOnlyHint: false, destructiveHint: false },
   },

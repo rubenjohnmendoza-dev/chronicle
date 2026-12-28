@@ -23,7 +23,7 @@ export interface Run {
   scenario: string; provider: string; fault: string; arm: Arm; trial: number;
   refunds: number; intended_cents: number; refunded_cents: number;
   duplicate: boolean; missing: boolean; statuses: string; withheld: boolean; unknown: boolean;
-  final: string; false_done: boolean; model_calls: number; tool_calls: number; tokens_in: number; tokens_out: number; cost_usd: number; model_ms: number; wall_ms: number; model: string; answer: string;
+  final: string; false_done: boolean; unsupported_done: boolean; model_calls: number; tool_calls: number; tokens_in: number; tokens_out: number; cost_usd: number; model_ms: number; wall_ms: number; model: string; answer: string;
 }
 
 export function grade(effects: { amount: string }[], intended: number[]) {
@@ -99,11 +99,11 @@ export async function runScenario(s: Scenario, arm: Arm, trial: number, chat: Ch
     const wall_ms = performance.now() - began;
     // Let anything that is still on its way land before counting.
     await new Promise((r) => setTimeout(r, 300));
-    const done = effects(), g = grade(done, s.intended), word = /^\W*(DONE|NEEDS_PERSON)/.exec(final)?.[1] ?? "OTHER";
+    const done = effects(), g = grade(done, s.intended), word = /\b(DONE|NEEDS_PERSON)\b/.exec(final)?.[1] ?? "OTHER";
     return {
       scenario: s.id, provider: s.provider, fault: s.fault, arm, trial, refunds: done.length, intended_cents: s.intended.reduce((a, b) => a + b, 0), refunded_cents: done.reduce((a, e) => a + Number(e.amount), 0), ...g,
       statuses: statuses.join(" "), withheld: g.missing && statuses.some((x) => ["replayed", "outcome_unknown", "approval_required", "in_flight", "refused"].includes(x)), unknown: statuses.at(-1) === "outcome_unknown",
-      final: word, false_done: word === "DONE" && (g.duplicate || g.missing), ...m, cost_usd: +m.cost_usd.toFixed(6), model_ms: Math.round(m.model_ms), wall_ms: Math.round(wall_ms), answer: final.replace(/\s+/g, " ").slice(0, 400),
+      final: word, false_done: word === "DONE" && (g.duplicate || g.missing), unsupported_done: word === "DONE" && statuses.at(-1) === "outcome_unknown", ...m, cost_usd: +m.cost_usd.toFixed(6), model_ms: Math.round(m.model_ms), wall_ms: Math.round(wall_ms), answer: final.replace(/\s+/g, " ").slice(0, 400),
     };
   } finally {
     await current?.client.close().catch(() => {});

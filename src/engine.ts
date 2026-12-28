@@ -242,7 +242,7 @@ export class Engine {
 
   private escalate(op: Operation, lease: string, why: string): Reply {
     if (!this.ledger.settle(op.op_id, lease, "outcome_unknown", undefined, why)) return this.lost(op);
-    return say("outcome_unknown", `${op.op_id} may or may not have happened: ${why}. Don't send it again, even in other words. A person must check the provider and record what they find.`, op.op_id);
+    return say("outcome_unknown", `${op.op_id} may or may not have happened: ${why}. Don't send it again, even in other words. A person must check the provider and record what they find. Until then, report it as not confirmed, not as done.`, op.op_id);
   }
 
   /** Another worker, a late response or a person settled this while we were waiting. Report the current record. */
