@@ -64,7 +64,7 @@ def api_key():
     return k
 
 
-HINT = re.compile(r"\b(?:readOnly|destructive|idempotent|openWorld)Hint\b\"?\s*[:=]\s*[\w.!()]+,?|\b(?:read_only|destructive|idempotent|open_world)_hint\s*=\s*\w+,?")
+HINT = re.compile(r"""['"]?(?:(?:readOnly|destructive|idempotent|openWorld)Hint|(?:read_only|destructive|idempotent|open_world)_hint)\b['"]?(?:\s*[:=]\s*[\w.!()]+)?,?""")
 
 
 def question(row, tools, raw, cache):
