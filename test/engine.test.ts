@@ -184,8 +184,22 @@ test("a refusal of a retry doesn't erase an earlier attempt", async () => {
 test("two copies at the same moment cause one effect", async () => {
   const x = rig("none");
   const both = await x.clock.drive(Promise.all([x.engine.call("issue_refund", refund, "same"), x.engine.call("issue_refund", reworded, "same")]));
-  assert.deepEqual(both.map((r) => r.status).sort(), ["executed", "in_flight"]);
-  assert.equal(both.find((r) => r.status === "in_flight")!.result.isError, true);
+  assert.deepEqual(both.map((r) => r.status).sort(), ["executed", "replayed"]);
+  assert.equal(x.provider.effects.length, 1);
+});
+
+test("a second copy waits only for the wait budget, or until it is cancelled", async () => {
+  const x = rig("none", { behaviours: ["slow"], slowMs: 20_000, contract: { ...contractFor("none"), waitBudgetMs: 5_000 } });
+  const first = x.engine.call("issue_refund", refund, "one"), t0 = x.clock.now();
+  const second = await x.call(reworded);
+  assert.equal(second.status, "in_flight");
+  assert.equal(second.result.isError, true);
+  assert.equal(x.clock.now() - t0, 5_000);
+  const stop = new AbortController();
+  stop.abort();
+  assert.equal((await x.call(reworded, "issue_refund", stop.signal)).status, "in_flight");
+  assert.equal(x.clock.now() - t0, 5_000, "a cancelled call doesn't wait");
+  assert.equal((await x.clock.drive(first)).status, "executed");
   assert.equal(x.provider.effects.length, 1);
 });
 
@@ -200,8 +214,10 @@ test("a late success settles an unknown outcome", async () => {
 test("cancelling stops new sends", async () => {
   const x = rig("key", { behaviours: ["silence"] }), stop = new AbortController();
   stop.abort();
-  assert.equal((await x.call(refund, "issue_refund", stop.signal)).status, "outcome_unknown");
+  assert.equal((await x.call(refund, "issue_refund", stop.signal)).status, "not_executed", "nothing left, so nothing is unknown");
+  assert.equal(x.sent.length, 0);
   const y = rig("key", { behaviours: ["error"] }), mid = new AbortController(), p = y.engine.call("issue_refund", refund, "c", mid.signal);
+  await new Promise((r) => setImmediate(r));
   mid.abort();
   assert.equal((await y.clock.drive(p)).status, "outcome_unknown");
   assert.equal(y.sent.length, 1);
@@ -214,9 +230,9 @@ test("crash after sending: the next worker waits for the lease, then recovers", 
   const dead = new Engine({ contract: contractFor("lookup"), ledger, clock: { now: clock.now, sleep: () => ({ done: new Promise(() => {}), cancel() {} }) }, upstream: { call: (t, a) => { provider.handle(t, a); return new Promise(() => {}); } } });
   void dead.call("issue_refund", refund, "one");
   const x = rig("lookup", { clock, ledger, provider });
-  assert.equal((await x.call(reworded)).status, "in_flight");
-  await clock.drive(clock.sleep(60_000).done);
-  assert.equal((await x.call(reworded)).status, "executed");
+  const t0 = clock.now();
+  assert.equal((await x.call(reworded)).status, "executed", "one call is enough");
+  assert.ok(clock.now() - t0 >= 40_000, "it waited for the dead worker's lease");
   assert.equal(provider.effects.length, 1);
   assert.equal(x.sent.length, 0);
 });

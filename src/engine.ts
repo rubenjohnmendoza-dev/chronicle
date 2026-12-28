@@ -1,7 +1,7 @@
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { canonical, normalize } from "./canonical.ts";
 import { deriveIntent, IntentError, type Args, type Contract, type Intent, type WriteTool } from "./contract.ts";
-import type { Approval, Call, Ledger, Operation } from "./ledger.ts";
+import type { Approval, Begin, Call, Ledger, Operation } from "./ledger.ts";
 
 export type Status =
   | "executed" | "replayed" | "in_flight" | "outcome_unknown" | "not_executed" | "approval_required" | "refused";
@@ -83,11 +83,11 @@ export class Engine {
     const call: Call = { tenant: this.contract.tenant, actor: this.contract.actor, tool, args, callId };
     const start = () => this.ledger.begin(call, intent, { windowMs: rule.windowMs, leaseMs: this.leaseMs, approvalAlways: rule.approval === "always" });
 
-    let b = start();
+    let b = await this.settled(start(), start, cancelled);
     if (b.kind === "approval_required") {
       const a = await this.askPerson(call, "This tool always needs approval.");
       if (a !== "granted") return this.approvalReply(a);
-      b = start();
+      b = await this.settled(start(), start, cancelled);
       if (b.kind === "approval_required") return this.approvalReply("unavailable");
     }
     switch (b.kind) {
@@ -101,6 +101,18 @@ export class Engine {
         return r;
       }
     }
+  }
+
+  /** While the first request is still running, wait for it instead of handing the wait to the agent, which tends to give up.
+   *  Stops at the wait budget. When the first worker is dead, its lease runs out and this call recovers the operation. */
+  private async settled(b: Begin, again: () => Begin, cancelled?: AbortSignal): Promise<Begin> {
+    const until = this.clock.now() + this.contract.waitBudgetMs;
+    while (b.kind === "in_flight" && !cancelled?.aborted && this.clock.now() < until) {
+      const op = this.ledger.get(b.op.op_id)!, now = this.clock.now();
+      if (op.state === "in_flight" && op.lease_until > now) await this.clock.sleep(Math.max(1, Math.min(500, op.lease_until - now, until - now))).done;
+      else b = again();
+    }
+    return b;
   }
 
   /** Ask for a deliberate second effect. The approval covers one later call with exactly these arguments. */
@@ -147,6 +159,10 @@ export class Engine {
   }
 
   private async dispatch(op: Operation, lease: string, rule: WriteTool, cancelled?: AbortSignal): Promise<Reply> {
+    if (cancelled?.aborted && op.last_dispatch_at === null) {
+      this.ledger.settle(op.op_id, lease, "not_executed", undefined, "cancelled before it was sent");
+      return say("not_executed", "Cancelled before anything was sent.", op.op_id);
+    }
     if (cancelled?.aborted) return this.escalate(op, lease, "the caller cancelled, so nothing more was sent");
     if (!this.ledger.dispatched(op.op_id, lease, this.leaseMs)) return this.lost(op);
     // Always the recorded arguments: a reworded retry under the same key would be rejected, or worse, applied.

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { grade, runScenario } from "../bench/llm/agent.ts";
 import type { Chat, Msg } from "../bench/llm/model.ts";
-import { dev, test as held } from "../bench/llm/scenarios.ts";
+import { dev, test as held, test2 } from "../bench/llm/scenarios.ts";
 
 /** A scripted stand-in for the model. It sends the refund `times` times, whatever it is told, and then says DONE. */
 const stubborn = (order: string, amount: number, times: number): Chat => async (messages) => {
@@ -23,8 +23,10 @@ test("grading: extra, wrong and missing refunds", () => {
 test("dev and test scenarios share no order", () => {
   const orders = (x: typeof dev) => new Set(x.flatMap((s) => s.tickets.join(" ").toUpperCase().match(/ORD-\d+/g) ?? []));
   const a = orders(dev);
+  const b = orders(held);
   for (const o of orders(held)) assert.equal(a.has(o), false);
-  assert.equal(held.length, 10);
+  for (const o of orders(test2)) assert.equal(a.has(o) || b.has(o), false);
+  assert.deepEqual(held.map((s) => [s.provider, s.fault]), test2.map((s) => [s.provider, s.fault]), "the two held-out sets can be compared");
 });
 
 describe("the agent harness can see both good and bad results", { concurrency: true }, () => {

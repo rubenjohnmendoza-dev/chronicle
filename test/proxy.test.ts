@@ -62,11 +62,8 @@ test("the proxy is killed after the provider commits, and a new one doesn't repe
   process.kill(a.transport.pid!, "SIGKILL");
   s.noHang();
   const b = await s.connect();
-  // The dead worker's lease lasts 2 s. Until then, the answer is "already running".
-  let r = await b.refund({ ...refund, note: "planned again" });
-  assert.equal(status(r), "in_flight");
-  for (let i = 0; i < 40 && status(r) === "in_flight"; i++) { await wait(250); r = await b.refund({ ...refund, note: "planned again" }); }
-  assert.equal(status(r), "executed");
+  // The dead worker's lease lasts 2 s. One call waits for it and then recovers.
+  assert.equal(status(await b.refund({ ...refund, note: "planned again" })), "executed");
   assert.equal(s.count(), 1);
   await b.client.close();
 });

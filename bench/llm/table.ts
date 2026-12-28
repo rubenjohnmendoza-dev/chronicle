@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import type { Run } from "./agent.ts";
 
-export const loadRuns = (set: "dev" | "test"): Run[] => readFileSync(`bench/results/llm-${set}.jsonl`, "utf8").trim().split("\n").map((l) => JSON.parse(l) as Run);
+export const loadRuns = (set: "dev" | "test" | "test2"): Run[] => readFileSync(`bench/results/llm-${set}.jsonl`, "utf8").trim().split("\n").map((l) => JSON.parse(l) as Run);
 const q = (x: number[], f: number) => [...x].sort((a, b) => a - b)[Math.min(x.length - 1, Math.ceil(f * x.length) - 1)]!;
 const mean = (x: number[]) => x.reduce((a, b) => a + b, 0) / x.length;
 
@@ -15,6 +15,7 @@ export function llmTable(runs: Run[]): string {
     line("... of those, held back by Chronicle", (r) => (r === arms[0] ? "n/a" : `${r.filter((x) => x.withheld).length}`)),
     line("Runs that ended with an unknown outcome", (r) => (r === arms[0] ? "not reported" : of((x) => x.unknown)(r))),
     line("Runs that ended right", of((r) => !r.duplicate && !r.missing)),
+    line("Runs handed to a person", of((r) => r.final === "NEEDS_PERSON")),
     line("Agent said DONE, but it wasn't", of((r) => r.false_done)),
     line("Agent said DONE while the outcome was unknown", (r) => (r === arms[0] ? "not reported" : of((x) => x.unsupported_done)(r))),
     line("Model calls per run, mean", (r) => mean(r.map((x) => x.model_calls)).toFixed(1)),
