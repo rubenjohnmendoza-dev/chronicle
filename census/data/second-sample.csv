@@ -1,0 +1,167 @@
+group,repo,tool
+lookup and undo judgements,tedix-hq/tedix,delete
+lookup and undo judgements,groove79/kmcp,kakao_send_to_friends
+lookup and undo judgements,groove79/kmcp,cafe24_update_product
+lookup and undo judgements,tedix-hq/tedix,commit_repo
+lookup and undo judgements,tedix-hq/tedix,commit_theme_artifact_files
+lookup and undo judgements,finlynq/finlynq,create_category
+lookup and undo judgements,Dragsters-official/drag-mcp-server,update_article
+lookup and undo judgements,tedix-hq/tedix,create_tedi_email_address
+lookup and undo judgements,Dragsters-official/drag-mcp-server,reply_to_thread
+lookup and undo judgements,lonniev/roastify-mcp,add_design_element
+lookup and undo judgements,tedix-hq/tedix,activate_skill_workflow_improvement
+lookup and undo judgements,mailtrap/mailtrap-mcp,delete-webhook
+lookup and undo judgements,Dragsters-official/drag-mcp-server,send_whatsapp_template
+lookup and undo judgements,depilot-work/depilot,prepare_create_manager
+lookup and undo judgements,mailtrap/mailtrap-mcp,terminate-email-campaign
+lookup and undo judgements,AmitGurbani/mcp-server-woocommerce,delete_tag
+lookup and undo judgements,tedix-hq/tedix,skill.run.failed
+lookup and undo judgements,mailtrap/mailtrap-mcp,delete-suppression
+lookup and undo judgements,embeddedci-com/embeddedci-python,vision_connect
+lookup and undo judgements,AmitGurbani/mcp-server-woocommerce,update_tax_rate
+lookup and undo judgements,tedix-hq/tedix,run_durable_code
+lookup and undo judgements,KyuRish/trading212-mcp-server,cancel_order
+lookup and undo judgements,finlynq/finlynq,update_subscription
+lookup and undo judgements,embeddedci-com/embeddedci-python,run_timeline
+lookup and undo judgements,mailtrap/mailtrap-mcp,create-email-campaign
+lookup and undo judgements,mailtrap/mailtrap-mcp,create-sub-account
+lookup and undo judgements,tedix-hq/tedix,restore_skill
+lookup and undo judgements,SparkleOfficial/scriptivox-mcp-server,create_api_key
+lookup and undo judgements,SparkleOfficial/scriptivox-mcp-server,transcribe_url
+lookup and undo judgements,lonniev/roastify-mcp,stash_design
+lookup and undo judgements,mailtrap/mailtrap-mcp,delete-api-token
+lookup and undo judgements,embeddedci-com/embeddedci-python,sensor_capture
+lookup and undo judgements,bhuvanabala/vindata-mcp,generateImage
+lookup and undo judgements,embeddedci-com/embeddedci-python,set_la_voltage
+lookup and undo judgements,lonniev/roastify-mcp,update_design_text
+lookup and undo judgements,northkeellabs/lacrm-mcp,add_note
+lookup and undo judgements,PostHog/posthog,autoresearch-training-runs-create
+lookup and undo judgements,ruvnet/ruflo,claims_release
+lookup and undo judgements,PostHog/posthog,workflows-send-email-execute
+lookup and undo judgements,ruvnet/ruflo,post-browse
+lookup and undo judgements,PostHog/posthog,warehouse-suggestions-dismiss
+lookup and undo judgements,tldraw/tldraw,create_board
+lookup and undo judgements,paperclipai/paperclip,add
+lookup and undo judgements,modelcontextprotocol/servers,delete_observations
+lookup and undo judgements,PostHog/posthog,exec
+lookup and undo judgements,PostHog/posthog,vision-observations-retry
+lookup and undo judgements,ccxt/ccxt,edit_order
+lookup and undo judgements,PostHog/posthog,scout-scratchpad-forget
+lookup and undo judgements,PostHog/posthog,places-items-add
+lookup and undo judgements,PostHog/posthog,llma-evaluation-config-set-active-key
+key judgements,paperclipai/paperclip,run_paperclip_script
+key judgements,koala73/worldmonitor,pin_investigation
+key judgements,koala73/worldmonitor,vote_investigation
+key judgements,ruvnet/ruflo,mission_create
+key judgements,ruvnet/ruflo,mission_plan
+key judgements,ruvnet/ruflo,mission_request_action
+key judgements,PostHog/posthog,feature-requests-create
+key judgements,PostHog/posthog,vision-requests-create
+key judgements,PostHog/posthog,inbox-reports-create
+key judgements,PostHog/posthog,scout-emit-report
+key judgements,PostHog/posthog,scout-send-message
+key judgements,PostHog/posthog,signals-scout-emit-report
+key judgements,PostHog/posthog,tasks-create
+key judgements,PostHog/posthog,wizard-install-start
+key judgements,dpshde/interleaf,leaf_patch
+key judgements,dpshde/interleaf,leaf_put
+key judgements,SparkleOfficial/scriptivox-mcp-server,transcribe_upload
+key judgements,lonniev/roastify-mcp,generate_artwork
+key judgements,tedix-hq/tedix,run_tedi_turn
+key judgements,tedix-hq/tedix,send_chat_message
+key judgements,tedix-hq/tedix,delegate_task_to_tedi
+key judgements,tedix-hq/tedix,send_tedi_message
+key judgements,finlynq/finlynq,bulk_record_transactions
+key judgements,groove79/kmcp,toss_cancel_payment
+key judgements,paperclipai/paperclip,copy_file
+key judgements,paperclipai/paperclip,create_file
+idempotency claims,PostHog/posthog,integrations-push-tokens-create
+idempotency claims,PostHog/posthog,llma-evaluation-report-create
+idempotency claims,claymore666/ccu-mcp,set_value
+idempotency claims,paperclipai/paperclip,update_event
+idempotency claims,yamadashy/repomix,generate_skill
+idempotency claims,PostHog/posthog,llma-offline-experiment-complete
+idempotency claims,xiangsi-max/antigravity-codex-conductor,codex_ui_update_settings
+idempotency claims,xiangsi-max/antigravity-codex-conductor,codex_ui_clear_finished
+idempotency claims,tldraw/tldraw,rename_board
+idempotency claims,AmitGurbani/mcp-server-woocommerce,update_brand
+idempotency claims,PostHog/posthog,llma-dataset-item-update
+idempotency claims,AmitGurbani/mcp-server-woocommerce,update_product
+idempotency claims,modelcontextprotocol/servers,write_file
+idempotency claims,PostHog/posthog,places-update
+idempotency claims,PostHog/posthog,error-tracking-platform-alerts-delete
+idempotency claims,AmitGurbani/mcp-server-woocommerce,update_webhook
+idempotency claims,xiangsi-max/antigravity-codex-conductor,codex_ui_clear_telemetry
+idempotency claims,xiangsi-max/antigravity-codex-conductor,codex_ui_cancel_task
+idempotency claims,PostHog/posthog,vision-alerts-delete
+idempotency claims,modelcontextprotocol/servers,create_directory
+idempotency claims,modelcontextprotocol/servers,add_observations
+idempotency claims,xiangsi-max/antigravity-codex-conductor,codex_set_model
+idempotency claims,PostHog/posthog,inbox-reports-update
+idempotency claims,PostHog/posthog,platform-alerts-partial-update
+idempotency claims,simoncoombes/tradefloor,session_rewind
+idempotency claims,xiangsi-max/antigravity-codex-conductor,codex_ui_set_collab_mode
+idempotency claims,modelcontextprotocol/servers,create_entities
+idempotency claims,Mason-Levyy/garmin-personal-mcp,garmin_download_activity
+removals that claim not to be destructive,paperclipai/paperclip,bunny_net_purge_pull_zone_cache
+removals that claim not to be destructive,paperclipai/paperclip,bunny_net_purge_url
+removals that claim not to be destructive,PostHog/posthog,event-streams-remove-account
+removals that claim not to be destructive,PostHog/posthog,experiment-reset
+removals that claim not to be destructive,PostHog/posthog,persons-property-delete
+removals that claim not to be destructive,PostHog/posthog,vision-alerts-reset
+removals that claim not to be destructive,Dragsters-official/drag-mcp-server,remove_label_from_thread
+corrected to read,paperclipai/paperclip,positionstack_forward_geocode
+corrected to read,paperclipai/paperclip,slow_report
+corrected to read,PostHog/posthog,announcements-create-prepare
+corrected to read,paperclipai/paperclip,opencage_reverse_geocode
+corrected to read,ccxt/ccxt,live_update
+corrected to read,simoncoombes/tradefloor,run_stress_scenario
+corrected to read,PostHog/posthog,comment-get
+corrected to read,PostHog/posthog,comments-unlink-slack-thread-prepare
+corrected to read,reactive-resume/reactive-resume,open_account_settings
+corrected to read,depilot-work/depilot,prepare_deposit
+corrected to read,ChromeDevTools/chrome-devtools-mcp,reveal_in_devtools
+corrected to read,PostHog/posthog,pull-requests
+corrected to read,PostHog/posthog,data-catalog-metric-approve-prepare
+corrected to read,PostHog/posthog,data-catalog-relationship-reject-prepare
+corrected to read,PostHog/posthog,logs-services-create
+corrected to read,PostHog/posthog,logs-facet-values-create
+corrected to read,PostHog/posthog,identity-provider-configs-create-prepare
+corrected to read,Mason-Levyy/garmin-personal-mcp,garmin_get_heart_rate
+corrected to read,embeddedci-com/embeddedci-python,capture_adc
+corrected to read,PostHog/posthog,feature-flags-test-evaluation-create
+corrected to read,paperclipai/paperclip,shodan_dns_resolve
+corrected to read,PostHog/posthog,data-catalog-metric-run
+corrected to read,PostHog/posthog,access-control-role-rule-set-prepare
+corrected to read,xiangsi-max/antigravity-codex-conductor,codex_open_console
+corrected to read,mitkas/spaceweaver-mcp,set_up_spaceweaver
+"write or read, blind check",lazymac2x/agent-workflow-engine-api,track_agent_state
+"write or read, blind check",embeddedci-com/embeddedci-python,sensor_status
+"write or read, blind check",embeddedci-com/embeddedci-python,la_step
+"write or read, blind check",tedix-hq/tedix,list_tedis
+"write or read, blind check",PostHog/posthog,experiment-activity
+"write or read, blind check",koala73/worldmonitor,analyze_situation
+"write or read, blind check",ruvnet/ruflo,memory/store
+"write or read, blind check",PonzuTech/ponzu_mcp,ponzu_get_presale_info
+"write or read, blind check",AmirK-S/a2a-to-mcp,a2a_get_task
+"write or read, blind check",finlynq/finlynq,execute_bulk_update
+"write or read, blind check",agent-idx/mcp,search_index
+"write or read, blind check",finlynq/finlynq,get_portfolio_returns
+"write or read, blind check",AmitGurbani/mcp-server-woocommerce,list_customers
+"write or read, blind check",finlynq/finlynq,update_portfolio_holding
+"write or read, blind check",Makkov-design/framelens,ask_about_youtube_video
+"write or read, blind check",HeyZod/mansa-african-markets-mcp,get_ngx_disclosures
+"write or read, blind check",stcmain/whats-inherited-mcp,inherited_summary
+"write or read, blind check",PostHog/posthog,announcements-retrieve
+"write or read, blind check",tedix-hq/tedix,get_redirect
+"write or read, blind check",ruvnet/ruflo,config_get
+"write or read, blind check",da-troll/Planhat-MCP,get_note
+"write or read, blind check",agent-idx/mcp,add_keywords
+"write or read, blind check",embeddedci-com/embeddedci-python,vision_compare
+"write or read, blind check",embeddedci-com/embeddedci-python,sensor_set
+"write or read, blind check",PostHog/posthog,comments-unlink-slack-thread-execute
+"write or read, blind check",modelcontextprotocol/servers,search_files
+"write or read, blind check",embeddedci-com/embeddedci-python,delete_wiring
+"write or read, blind check",todd866/antigravity-mission-control,poll_board
+"write or read, blind check",koala73/worldmonitor,get_country_macro
+"write or read, blind check",airshiplabs/plaintask,projects
