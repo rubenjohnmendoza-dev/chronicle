@@ -2,7 +2,7 @@
 
   python second_label.py draw     choose the sample. Needs no key.
   python second_label.py run      ask DeepSeek. Needs DEEPSEEK_API_KEY and the source cache from sample.py.
-  python second_label.py score    compare. Writes data/agreement.json and data/disagreements.csv.
+  python second_label.py score    compare. Writes data/agreement.json. The verdicts in data/disagreements.csv were written by hand.
 
 DeepSeek sees the definitions, the tool's own source and the names of the server's other tools. It never sees our
 labels, and the tool's annotations are removed from the source, because they would give the answer away.
@@ -120,31 +120,20 @@ def wilson(k, n):
 
 
 def first_labels():
-    """Only labels that the first reader set by reading. A label that only the rule gave isn't a second opinion."""
-    L = {}
-    for r in load("validation.csv"):
-        k = (r["repo"], r["tool"])
-        L.setdefault(k, {})["write"] = "yes" if r["reader_write"] == "yes" else "no"
-        if r["reader_lookup"]: L[k]["has_lookup"] = r["reader_lookup"]; L[k]["has_compensation"] = r["reader_compensation"]
-    for r in load("review.csv"):
-        k = (r["repo"], r["tool"])
-        if r["field"] == "idempotent_claim": L.setdefault(k, {}).update(repeat_safe="yes" if r["value"] == "supported" else "unclear", write="yes")
-        else: L.setdefault(k, {})[r["field"]] = r["value"]
-    for r in load("tools.csv"):
-        if r["accepts_key"] == "yes": L.setdefault((r["repo"], r["tool"]), {}).update(accepts_key="yes", write="yes")
-    return L
+    """The first reader's labels, frozen before DeepSeek was asked. Only labels set by reading: a label that only the
+    rule gave isn't a second opinion. Later corrections are in corrections.csv and don't change the agreement."""
+    return {(r["repo"], r["tool"]): {f: r[f] for f in FIELDS if r[f]} for r in load("first-labels.csv")}
 
 
 def score():
     first, second, tools = first_labels(), load("second-labels.csv"), {(r["repo"], r["tool"]): r for r in load("tools.csv")}
-    out, dis, allp = dict(sampled=len(second), failed=sum(r["write"] == "failed" for r in second)), [], []
+    out, allp = dict(sampled=len(second), failed=sum(r["write"] == "failed" for r in second)), []
     for f in FIELDS:
         pairs = []
         for r in second:
             k = (r["repo"], r["tool"]); a = first.get(k, {}).get(f)
             if a is None or r[f] == "failed" or (f != "write" and first[k].get("write") == "no"): continue
             pairs.append((a, r[f]))
-            if a != r[f]: dis.append([k[0], k[1], f, a, r[f], r["reason"], tools[k]["path"] + ":" + tools[k]["line"]])
         n, same = len(pairs), sum(a == b for a, b in pairs)
         cats = {c for p in pairs for c in p}
         chance = sum(sum(a == c for a, _ in pairs) * sum(b == c for _, b in pairs) for c in cats) / n ** 2
@@ -159,9 +148,7 @@ def score():
     out["tokens"] = [sum(int(r["tokens_in"]) for r in second), sum(int(r["tokens_out"]) for r in second)]
     out["model"] = sorted({r["model"] for r in second})
     (D / "agreement.json").write_text(json.dumps(out, indent=2) + "\n", "utf8")
-    print(json.dumps(out, indent=1)); print(len(dis), "disagreements")
-    for d in dis: print(" | ".join(d))
-    return dis
+    print(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__": {"draw": draw, "run": run, "score": score}[sys.argv[1]]()

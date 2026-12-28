@@ -1,0 +1,55 @@
+repo,tool,field,was,now,reason,found_by,source
+finlynq/finlynq,set_budget,write,yes,no,a stub that always refuses on this transport,follow-up search,mcp-server/register-core-tools.ts:603
+finlynq/finlynq,add_goal,write,yes,no,a stub that always refuses on this transport,follow-up search,mcp-server/register-core-tools.ts:614
+finlynq/finlynq,add_snapshot,write,yes,no,a stub that always refuses on this transport,follow-up search,mcp-server/register-core-tools.ts:632
+finlynq/finlynq,bulk_record_transactions,write,yes,no,a stub that always refuses on this transport,second labeller,mcp-server/register-core-tools.ts:922
+finlynq/finlynq,add_account,write,yes,no,a stub that always refuses on this transport,follow-up search,mcp-server/register-core-tools.ts:1413
+finlynq/finlynq,update_account,write,yes,no,a stub that always refuses on this transport,follow-up search,mcp-server/register-core-tools.ts:1432
+finlynq/finlynq,update_goal,write,yes,no,a stub that always refuses on this transport,follow-up search,mcp-server/register-core-tools.ts:1479
+finlynq/finlynq,create_category,write,yes,no,a stub that always refuses on this transport,second labeller,mcp-server/register-core-tools.ts:1522
+finlynq/finlynq,add_portfolio_holding,write,yes,no,a stub that always refuses on this transport,follow-up search,mcp-server/register-core-tools.ts:1588
+finlynq/finlynq,update_portfolio_holding,write,yes,no,a stub that always refuses on this transport,second labeller,mcp-server/register-core-tools.ts:1608
+finlynq/finlynq,add_loan,write,yes,no,a stub that always refuses on this transport,follow-up search,mcp-server/register-core-tools.ts:1958
+finlynq/finlynq,update_loan,write,yes,no,a stub that always refuses on this transport,follow-up search,mcp-server/register-core-tools.ts:1984
+finlynq/finlynq,add_subscription,write,yes,no,a stub that always refuses on this transport,follow-up search,mcp-server/register-core-tools.ts:2373
+finlynq/finlynq,update_subscription,write,yes,no,a stub that always refuses on this transport,second labeller,mcp-server/register-core-tools.ts:2394
+finlynq/finlynq,bulk_add_subscriptions,write,yes,no,a stub that always refuses on this transport,follow-up search,mcp-server/register-core-tools.ts:3233
+finlynq/finlynq,execute_import,write,yes,no,a stub that always refuses on this transport,follow-up search,mcp-server/register-core-tools.ts:3387
+ruvnet/ruflo,github_pr_manage,write,no,yes,"can create, change or delete, depending on its operation. The rule had no entry for ""manage""",follow-up search,v3/@claude-flow/cli/src/mcp-tools/github-tools.ts:244
+finlynq/finlynq,manage_statement_import,write,no,yes,"can create, change or delete, depending on its operation. The rule had no entry for ""manage""",follow-up search,mcp-server/register-core-tools.ts:3441
+finlynq/finlynq,manage_bank_ledger,write,no,yes,"can create, change or delete, depending on its operation. The rule had no entry for ""manage""",follow-up search,mcp-server/register-core-tools.ts:3459
+finlynq/finlynq,manage_accounts,write,no,yes,"can create, change or delete, depending on its operation. The rule had no entry for ""manage""",follow-up search,mcp-server/tools/accounts.ts:464
+finlynq/finlynq,manage_categories,write,no,yes,"can create, change or delete, depending on its operation. The rule had no entry for ""manage""",follow-up search,mcp-server/tools/categories.ts:625
+finlynq/finlynq,manage_fx_overrides,write,no,yes,"can create, change or delete, depending on its operation. The rule had no entry for ""manage""",follow-up search,mcp-server/tools/fx.ts:166
+finlynq/finlynq,manage_goals,write,no,yes,"can create, change or delete, depending on its operation. The rule had no entry for ""manage""",follow-up search,mcp-server/tools/goals.ts:505
+finlynq/finlynq,manage_loans,write,no,yes,"can create, change or delete, depending on its operation. The rule had no entry for ""manage""",follow-up search,mcp-server/tools/loans.ts:637
+finlynq/finlynq,manage_lots,write,no,yes,"can create, change or delete, depending on its operation. The rule had no entry for ""manage""",follow-up search,mcp-server/tools/lots.ts:161
+finlynq/finlynq,manage_holdings,write,no,yes,"can create, change or delete, depending on its operation. The rule had no entry for ""manage""",follow-up search,mcp-server/tools/portfolio.ts:1033
+finlynq/finlynq,manage_rules,write,no,yes,"can create, change or delete, depending on its operation. The rule had no entry for ""manage""",follow-up search,mcp-server/tools/rules.ts:708
+finlynq/finlynq,manage_security_prices,write,no,yes,"can create, change or delete, depending on its operation. The rule had no entry for ""manage""",follow-up search,mcp-server/tools/security-prices.ts:102
+finlynq/finlynq,manage_subscriptions,write,no,yes,"can create, change or delete, depending on its operation. The rule had no entry for ""manage""",follow-up search,mcp-server/tools/subscriptions.ts:609
+finlynq/finlynq,manage_budgets,write,no,yes,"can create, change or delete, depending on its operation. The rule had no entry for ""manage""",follow-up search,mcp-server/tools/transactions.ts:479
+finlynq/finlynq,manage_transactions,write,no,yes,"can create, change or delete, depending on its operation. The rule had no entry for ""manage""",follow-up search,mcp-server/tools/transactions.ts:2057
+finlynq/finlynq,manage_transfers,write,no,yes,"can create, change or delete, depending on its operation. The rule had no entry for ""manage""",follow-up search,mcp-server/tools/transactions.ts:2517
+finlynq/finlynq,manage_splits,write,no,yes,"can create, change or delete, depending on its operation. The rule had no entry for ""manage""",follow-up search,mcp-server/tools/transactions.ts:2785
+xiangsi-max/antigravity-codex-conductor,codex_manage_threads,write,no,yes,"can create, change or delete, depending on its operation. The rule had no entry for ""manage""",follow-up search,src/tool-definitions.js:642
+finlynq/finlynq,manage_transactions,accepts_key,(none),yes,idempotencyKey: a retry within 72 hours replays the stored response,follow-up search,mcp-server/tools/transactions.ts:2057
+finlynq/finlynq,manage_statement_import,accepts_key,(none),yes,"idempotencyKey, in the HTTP version in mcp-server/tools/imports.ts",follow-up search,mcp-server/register-core-tools.ts:3441
+dpshde/interleaf,leaf_propose,write,no,yes,appends to the user's file,follow-up search,worker/mcp.ts:134
+dpshde/interleaf,leaf_propose,accepts_key,(none),yes,"idempotency_key, as in the two sibling tools",follow-up search,worker/mcp.ts:134
+dpshde/interleaf,leaf_propose,idempotent_claim,(none),supported,"an additive merge with an optional key, as in leaf_patch",follow-up search,worker/mcp.ts:134
+jasonxkensei/prove-before-act,audit_agent_session,write,no,yes,"anchors a permanent, paid record",follow-up search,server/mcp.ts:1185
+jasonxkensei/prove-before-act,check_coherence,write,no,yes,"anchors a permanent, paid record",follow-up search,server/mcp.ts:1870
+tedix-hq/tedix,drain_repo_commits,write,no,yes,carries out approved commits,follow-up search,apps/mcp/src/mcp/aggregate-tedis-workspace.ts:152
+paperclipai/paperclip,reuse_chat_attachment,write,no,yes,queues a file for publication,follow-up search,server/src/services/native-runtime/chat-attachment-reuse.ts:104
+paperclipai/paperclip,reuse_chat_attachment,accepts_key,(none),yes,"idempotencyKey, required, to be sent unchanged on every retry",follow-up search,server/src/services/native-runtime/chat-attachment-reuse.ts:104
+embeddedci-com/embeddedci-python,sensor_capture,write,yes,no,only records bus traffic,second labeller,packages/embeddedci-mcp/src/embeddedci_mcp/server.py:2034
+embeddedci-com/embeddedci-python,capture_uart,write,yes,no,"only records serial output, like sensor_capture",follow-up search,packages/embeddedci-mcp/src/embeddedci_mcp/server.py:1630
+bhuvanabala/vindata-mcp,generateImage,write,yes,no,returns an image and stores nothing,second labeller,src/index - Copy.ts:60
+tedix-hq/tedix,delete,has_lookup,no,yes,the server has tools that read and list files,second labeller,apps/mcp/src/mcp/aggregate-tedis-computer.ts:163
+tedix-hq/tedix,restore_skill,has_compensation,no,yes,archive_skill undoes it,second labeller,apps/mcp/src/mcp/aggregate-tedis-skill-workflows.ts:206
+mailtrap/mailtrap-mcp,delete-suppression,has_compensation,no,yes,create-suppression restores it in full,second labeller,src/server.ts:842
+ruvnet/ruflo,claims_release,has_compensation,no,yes,claims_claim takes the claim again,second labeller,v3/@claude-flow/cli/src/mcp-tools/claims-tools.ts:170
+PostHog/posthog,warehouse-suggestions-dismiss,has_compensation,no,yes,warehouse-suggestions-resume brings it back,second labeller,services/mcp/src/tools/generated/warehouse_suggestions.ts:152
+yamadashy/repomix,generate_skill,idempotent_claim,unclear,supported,"a second run fails because the folder exists, and changes nothing","second labeller, decided differently",src/mcp/tools/generateSkillTool.ts:52
+claymore666/ccu-mcp,set_value,idempotent_claim,unclear,contradicted,the code's own comment says that button-press values fire again on a second call,"second labeller, decided differently",src/tools/control.ts:24

@@ -1,0 +1,114 @@
+{
+  "sampled": 166,
+  "failed": 0,
+  "write": {
+    "compared": 160,
+    "agreed": 153,
+    "rate": 0.956,
+    "ci": [
+      0.912,
+      0.979
+    ],
+    "kappa": 0.9,
+    "table": {
+      "no/no": 48,
+      "no/yes": 1,
+      "yes/no": 6,
+      "yes/yes": 105
+    }
+  },
+  "accepts_key": {
+    "compared": 28,
+    "agreed": 26,
+    "rate": 0.929,
+    "ci": [
+      0.774,
+      0.98
+    ],
+    "kappa": 0.64,
+    "table": {
+      "no/no": 2,
+      "yes/no": 1,
+      "yes/unclear": 1,
+      "yes/yes": 24
+    }
+  },
+  "has_lookup": {
+    "compared": 47,
+    "agreed": 39,
+    "rate": 0.83,
+    "ci": [
+      0.699,
+      0.911
+    ],
+    "kappa": 0.55,
+    "table": {
+      "no/no": 6,
+      "no/unclear": 2,
+      "no/yes": 2,
+      "yes/no": 2,
+      "yes/unclear": 2,
+      "yes/yes": 33
+    }
+  },
+  "has_compensation": {
+    "compared": 47,
+    "agreed": 38,
+    "rate": 0.809,
+    "ci": [
+      0.675,
+      0.896
+    ],
+    "kappa": 0.57,
+    "table": {
+      "no/no": 29,
+      "no/unclear": 2,
+      "no/yes": 5,
+      "yes/no": 1,
+      "yes/unclear": 1,
+      "yes/yes": 9
+    }
+  },
+  "repeat_safe": {
+    "compared": 38,
+    "agreed": 32,
+    "rate": 0.842,
+    "ci": [
+      0.696,
+      0.926
+    ],
+    "kappa": 0.35,
+    "table": {
+      "unclear/no": 2,
+      "unclear/unclear": 1,
+      "unclear/yes": 2,
+      "yes/no": 2,
+      "yes/yes": 31
+    }
+  },
+  "all": {
+    "compared": 320,
+    "agreed": 288,
+    "rate": 0.9
+  },
+  "idempotentHint_vs_deepseek": {
+    "declared true, DeepSeek yes": 42,
+    "declared true, DeepSeek no": 4,
+    "declared true, DeepSeek unclear": 1,
+    "declared false, DeepSeek yes": 5,
+    "declared false, DeepSeek no": 9
+  },
+  "destructiveHint_vs_deepseek": {
+    "declared true, DeepSeek yes": 19,
+    "declared true, DeepSeek no": 6,
+    "declared false, DeepSeek yes": 11,
+    "declared false, DeepSeek no": 34
+  },
+  "tokens": [
+    552373,
+    11385
+  ],
+  "model": [
+    "deepseek-flash"
+  ]
+}

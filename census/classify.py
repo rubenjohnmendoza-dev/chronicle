@@ -64,6 +64,9 @@ def label(rows):
     f = HERE / "data/review.csv"
     if f.exists():
         for x in csv.DictReader(open(f, encoding="utf8")): review[(x["repo"], x["tool"], x["field"])] = x["value"]
+    f = HERE / "data/corrections.csv"  # found after the second labeller's run. These win over the earlier reading.
+    if f.exists():
+        for x in csv.DictReader(open(f, encoding="utf8")): review[(x["repo"], x["tool"], x["field"])] = x["now"]
     for r in rows:
         r["write_rule"] = "yes" if r["_w"] else "no"
         r["write"] = review.get((r["repo"], r["tool"], "write"), r["write_rule"])
