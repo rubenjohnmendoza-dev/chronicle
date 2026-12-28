@@ -95,7 +95,7 @@ function runTests(dir: string, files: string[]): Promise<boolean> {
 }
 function copy(id: string): string {
   const dir = join(root, id);
-  for (const d of ["src", "bench", "test", "docs", "README.md", "census/data/summary.json"]) cpSync(d, join(dir, d), { recursive: true });
+  for (const d of ["src", "bench", "test", "docs", "README.md", "census/data/summary.json", "census/data/agreement.json"]) cpSync(d, join(dir, d), { recursive: true });
   cpSync("package.json", join(dir, "package.json"));
   symlinkSync(join(process.cwd(), "node_modules"), join(dir, "node_modules"), "junction");
   return dir;

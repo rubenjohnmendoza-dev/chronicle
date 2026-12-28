@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { wilson } from "../bench/run.ts";
-import { byFault, census, cost, summary } from "../bench/table.ts";
+import { llmByScenario, llmTable, loadRuns } from "../bench/llm/table.ts";
+import { agreement, byFault, census, cost, summary } from "../bench/table.ts";
 import { BOUND_MS } from "../bench/contracts.ts";
 import { FAULTS, KINDS, rng, trial, type Fault, type Strategy } from "../bench/sim.ts";
 import type { Kind } from "../bench/provider.ts";
@@ -60,6 +61,9 @@ test("the README shows the tables that the data gives", () => {
   assert.ok(readme.includes(census()), "census table");
   for (const k of KINDS) assert.ok(detail.includes(byFault(k)), k);
   assert.ok(detail.includes(cost()), "cost table");
+  assert.ok(readme.includes(agreement()), "agreement table");
+  assert.ok(readme.includes(llmTable(loadRuns("test2"))), "model table");
+  for (const s of ["test", "test2"] as const) assert.ok(detail.includes(llmTable(loadRuns(s))) && detail.includes(llmByScenario(loadRuns(s))), s);
 });
 
 test("Wilson intervals match known values", () => {

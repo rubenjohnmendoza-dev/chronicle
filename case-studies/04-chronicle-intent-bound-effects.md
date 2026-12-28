@@ -2,7 +2,7 @@
 
 Date: 28 December 2026
 
-I directed this project with Claude Code. I set the question, the limits and what counted as done. Claude Code wrote and tested the code, ran the census and read the sampled tools.
+I directed this project with Claude Code. I set the question, the limits and what counted as done. Claude Code wrote and tested the code, ran the census and read the sampled tools. DeepSeek labelled part of the census a second time.
 
 ## Problem
 
@@ -31,6 +31,7 @@ An operations lead would ask:
 4. **Compare it fairly.** Five strategies, three kinds of provider, the same 1,000 scenarios for each fault.
 5. **Include the cases it should fail.** Three of the 12 faults are there for that.
 6. **Break it on purpose.** A script removes one safeguard at a time and checks that a test notices.
+7. **Get a second opinion.** Another model labelled part of the census without seeing the first labels, and acted as a real agent through the proxy.
 
 ## Architecture
 
@@ -45,7 +46,9 @@ The agent talks to Chronicle as if it were the MCP server. Chronicle works out t
 
 ## Results
 
-**Census:** 12 of 678 write tools (1.8%, 95% interval 0.6–3.2%) in the random sample accept a key. 85% have a possible lookup next to them. 14% have neither.
+**Census:** 14 of 680 write tools (2.1%, 95% interval 0.7–3.8%) in the random sample accept a key. 85% have a possible lookup next to them. 15% have neither.
+
+**Second labeller:** DeepSeek labelled 166 tools blind and agreed with 288 of 320 labels (90%). It was right in 15 of the 32 disagreements. That led to 54 corrections, and moved the main figure from 1.8% to 2.1%.
 
 **Benchmark:** share of 9,000 simulated faults that caused a duplicate:
 
@@ -55,12 +58,20 @@ The agent talks to Chronicle as if it were the MCP server. Chronicle works out t
 | Lookup only | 77.9% | 77.9% | 23.6% | 22.5% | **6.5%** |
 | Neither | 77.9% | 77.9% | 77.9% | 16.0% | **0%**, but 88.9% need a person |
 
-| Metric | Before | After | How measured |
-|---|---|---|---|
-| Time spent on duplicates | [TBD] | [TBD] | Needs a real team's baseline |
-| Time added per call | 0.48 ms | 2.42 ms | Median of 500 calls on one PC |
+**A real model:** DeepSeek as the agent, 10 held-out scenarios, three runs each:
 
-**Tests:** 61 pass. 63 of 63 sabotaged versions were caught.
+| Metric | Without Chronicle | With Chronicle |
+|---|---|---|
+| Runs with a duplicate refund | 8 of 30 | **0 of 30** |
+| Runs where a needed refund was missing | 0 of 30 | **6 of 30** |
+| Runs handed to a person | 8 of 30 | 15 of 30 |
+| Agent said DONE, but it wasn't | 3 of 30 | 0 of 30 |
+| Tokens per run | 2,311 | 3,268 |
+| Median time per call, measured separately | 0.48 ms | 2.45 ms |
+
+This is a second held-out set. The first gave 6 and 0 duplicates, and led to a change in Chronicle. Time saved isn't measured, because that needs a real team's baseline.
+
+**Tests:** 69 pass. 67 of 67 sabotaged versions were caught.
 
 ## What it holds back by mistake
 
@@ -73,12 +84,14 @@ The agent talks to Chronicle as if it were the MCP server. Chronicle works out t
 - **Simple often wins.** With a good lookup, checking before each write matched the ledger on seven of the nine faults.
 - **My first design was worse than doing nothing clever** in one case. The [postmortem](../docs/postmortem.md) explains it.
 - **Read the odd results before publishing them.** 74 apparent false annotations were all mistakes in my rules.
+- **A second labeller was worth it.** I had read a tool that always refuses and still counted it as one that accepts a key.
+- **What a tool says matters as much as what it does.** When Chronicle answered "already running", the model gave up. Waiting quietly worked better.
 
 ## Handover notes
 
 - **For operations:** the [guide](../docs/handover-guide.md) covers unknown outcomes and approvals.
 - **Most important habit:** check unknown outcomes in the provider's own system, every day.
-- **Before real use:** agree the identity fields with the people who do the work, get the provider's key and lookup limits in writing, and try it with a real model. None of these has been done.
+- **Before real use:** agree the identity fields with the people who do the work, get the provider's key and lookup limits in writing, and test it with your own model and tasks. None of these has been done.
 
 ## Links
 

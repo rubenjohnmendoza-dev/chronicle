@@ -39,7 +39,14 @@ export function census(): string {
   return ["| Write tools that... | Random sample, tools (95% CI) | Repositories with at least one | 30 most-starred, tools (95% CI) | Repositories with at least one |", "|---|---|---|---|---|",
     ...Object.keys(s.random.measures).map((k) => `| ${k} | ${cell("random", k)} | ${cell("top", k)} |`)].join("\n");
 }
+export function agreement(): string {
+  const a = JSON.parse(readFileSync("census/data/agreement.json", "utf8")), q: Record<string, string> = { write: "Is it a write?", accepts_key: "Does it accept a key?", has_lookup: "Is there a lookup?", has_compensation: "Is there an undo?", repeat_safe: "Is a repeat harmless?" };
+  return ["| Question | Tools compared | Agreed (95% CI) | Cohen's kappa |", "|---|---|---|---|",
+    ...Object.keys(q).map((k) => `| ${q[k]} | ${a[k].compared} | ${a[k].agreed}, ${(a[k].rate * 100).toFixed(1)}% (${(a[k].ci[0] * 100).toFixed(1)}–${(a[k].ci[1] * 100).toFixed(1)}%) | ${a[k].kappa.toFixed(2)} |`),
+    `| **All** | ${a.all.compared} | ${a.all.agreed}, **${(a.all.rate * 100).toFixed(1)}%** | |`].join("\n");
+}
 if (import.meta.main) {
+  console.log(agreement()); console.log();
   console.log(census()); console.log();
   console.log(summary()); console.log(); console.log(cost());
   for (const p of Object.keys(PROVIDERS)) console.log(`\n${PROVIDERS[p]}: duplicate / unknown / left undone\n\n${byFault(p)}`);

@@ -4,18 +4,20 @@ An AI agent refunds a customer. The refund goes through, but the answer is lost.
 
 Chronicle is a small proxy between an agent and an MCP server. It recognises the second request as the **same business intention**, even with a new call ID and new wording, and doesn't send it again. When nobody can tell whether the first one worked, it stops and asks a person.
 
-This repository has two parts:
+This repository has three parts:
 
 1. **A census** of 150 open-source MCP repositories: what do write tools offer a caller whose answer was lost?
-2. **A ledger**, as a working MCP proxy, compared with four simpler strategies under 12 faults.
+2. **A ledger**, as a working MCP proxy, compared with four simpler strategies under 12 simulated faults.
+3. **A test with a real model**, DeepSeek, as the agent.
 
 ## Main results
 
-- **Only 12 of 678 write tools (1.8%) in the random sample accept an idempotency key.** Ten of those 12 don't declare that they are idempotent, so the annotation doesn't help an agent find them.
+- **Only 14 of 680 write tools (2.1%) in the random sample accept an idempotency key.** Eleven of those 14 don't declare that they are idempotent, so the annotation doesn't help an agent find them.
 - **Most write tools (85%) sit next to a tool that could look the record up.** That is an upper bound, and it makes lookup the recovery route that matters most.
 - **The annotations that exist are mostly accurate.** The gap is that they are missing.
 - **With a provider that accepts keys, the ledger caused 0 duplicates in 9,000 simulated faults.** A key per call caused 2,506.
 - **With no key and no lookup, it also caused 0, but 89% of those trials ended with a person having to check.** That is the price of not guessing.
+- **With DeepSeek as the agent, 8 of 30 runs without Chronicle ended in a duplicate refund, and 0 of 30 with it.** But Chronicle also held back a needed refund in 6 of 30.
 - **It doesn't make effects "exactly once".** See [what it can't do](#what-it-cant-do).
 
 ## How it works
@@ -26,7 +28,7 @@ flowchart LR
   P --> I[Work out the intent:<br/>tenant, actor, family,<br/>resource, amount]
   I --> L[(Ledger<br/>SQLite)]
   L -->|already done| R[Return the first outcome]
-  L -->|already running| W[Say so, send nothing]
+  L -->|already running| W[Wait for it, send nothing]
   L -->|new| D[Record, then send]
   L -->|outcome unknown| Q{What does the<br/>provider offer?}
   Q -->|key| K[Resend with the same key]
@@ -51,25 +53,42 @@ Actor means the account the agent works for, not the session. Two agents with di
 
 | Write tools that... | Random sample, tools (95% CI) | Repositories with at least one | 30 most-starred, tools (95% CI) | Repositories with at least one |
 |---|---|---|---|---|
-| accepts an idempotency key | 12 of 678, 1.8% (0.6%–3.2%) | 6 of 51 | 14 of 1156, 1.2% (0.4%–1.9%) | 4 of 21 |
-| has a lookup tool (upper bound) | 579 of 678, 85.4% (76.4%–91.1%) | 41 of 51 | 1058 of 1156, 91.5% (72.7%–96.7%) | 18 of 21 |
-| has an undo tool | 143 of 678, 21.1% (15.0%–24.9%) | 18 of 51 | 320 of 1156, 27.7% (16.2%–34.0%) | 14 of 21 |
-| has neither key nor lookup | 98 of 678, 14.4% (8.9%–23.3%) | 24 of 51 | 98 of 1156, 8.5% (3.4%–27.4%) | 14 of 21 |
-| has any annotation | 341 of 678, 50.3% (18.5%–71.0%) | 19 of 51 | 764 of 1156, 66.1% (13.9%–94.0%) | 13 of 21 |
-| declares idempotentHint | 76 of 678, 11.2% (4.4%–23.6%) | 15 of 51 | 667 of 1156, 57.7% (4.3%–88.8%) | 10 of 21 |
-| claims idempotentHint: true | 44 of 678, 6.5% (2.1%–14.0%) | 11 of 51 | 370 of 1156, 32.0% (1.7%–50.1%) | 8 of 21 |
-| declares destructiveHint | 218 of 678, 32.1% (15.5%–53.5%) | 19 of 51 | 731 of 1156, 63.2% (11.2%–92.1%) | 12 of 21 |
+| accepts an idempotency key | 14 of 680, 2.1% (0.7%–3.8%) | 6 of 51 | 15 of 1158, 1.3% (0.6%–2.1%) | 4 of 21 |
+| has a lookup tool (upper bound) | 576 of 680, 84.7% (75.4%–90.4%) | 42 of 51 | 1060 of 1158, 91.5% (72.8%–96.7%) | 18 of 21 |
+| has an undo tool | 138 of 680, 20.3% (13.1%–25.0%) | 18 of 51 | 322 of 1158, 27.8% (16.3%–34.1%) | 14 of 21 |
+| has neither key nor lookup | 103 of 680, 15.2% (9.5%–24.3%) | 24 of 51 | 98 of 1158, 8.5% (3.3%–27.3%) | 14 of 21 |
+| has any annotation | 344 of 680, 50.6% (18.8%–71.1%) | 19 of 51 | 764 of 1158, 66.0% (13.8%–94.0%) | 13 of 21 |
+| declares idempotentHint | 78 of 680, 11.5% (4.5%–24.2%) | 15 of 51 | 667 of 1158, 57.6% (4.3%–88.7%) | 10 of 21 |
+| claims idempotentHint: true | 45 of 680, 6.6% (2.2%–14.2%) | 11 of 51 | 370 of 1158, 31.9% (1.7%–50.1%) | 8 of 21 |
+| declares destructiveHint | 220 of 680, 32.4% (15.7%–53.7%) | 19 of 51 | 731 of 1158, 63.1% (11.1%–92.1%) | 12 of 21 |
 
 Listed on 28 December 2026: 108,612 servers in the [official MCP registry](https://registry.modelcontextprotocol.io), pointing to 47,297 GitHub repositories. 29,109 were eligible. The random sample is 120 of them, and 92 of the 120 had tools that could be extracted. The 30 most-starred are reported separately, because one repository (PostHog) has 52% of that group's write tools.
 
 - **Method:** set and committed [before sampling](census/METHOD.md). Source was read as text at a pinned commit. No sampled server was installed or run, except the official reference servers in the controlled runs below.
 - **Rules checked by reading:** the write rule was right for 28 of the 30 tools it flagged and found 28 of 30. Lookup was right for 36 of 41, so it runs high. Undo found only 7 of 11, so it runs low.
-- **`idempotentHint: true`:** I read 103 of the 414 claims, including all 44 in the random sample. The source supported 98, and 5 couldn't be settled. None was contradicted.
+- **`idempotentHint: true`:** I read 104 of the 415 claims, including all 45 in the random sample. The source supported 100, and 3 couldn't be settled. One is wrong for some values: a smart-home tool that also sends button presses.
 - **Seven tools that remove or reset something claim `destructiveHint: false`,** which the specification reserves for changes that only add.
 - **Controlled runs:** 11 write tools in the official memory and filesystem servers were each called twice. All nine idempotency claims held.
 - **Data:** [tools.csv](census/data/tools.csv), [sample.csv](census/data/sample.csv), [every reading](census/data/review.csv), [rule checks](census/data/validation.csv), [controlled runs](census/data/controlled.csv) and [summary.json](census/data/summary.json)
 
-The readings and checks were done by an AI model (Claude), not by a person.
+### A second, independent labeller
+
+One AI model (Claude) set the labels. A second one (DeepSeek, temperature 0) then labelled 166 of the tools without seeing those labels or the tools' annotations. The sample and prompt were committed before the run.
+
+| Question | Tools compared | Agreed (95% CI) | Cohen's kappa |
+|---|---|---|---|
+| Is it a write? | 160 | 153, 95.6% (91.2–97.9%) | 0.90 |
+| Does it accept a key? | 28 | 26, 92.9% (77.4–98.0%) | 0.64 |
+| Is there a lookup? | 47 | 39, 83.0% (69.9–91.1%) | 0.55 |
+| Is there an undo? | 47 | 38, 80.9% (67.5–89.6%) | 0.57 |
+| Is a repeat harmless? | 38 | 32, 84.2% (69.6–92.6%) | 0.35 |
+| **All** | 320 | 288, **90.0%** | |
+
+- **All 32 disagreements were reviewed.** DeepSeek was right in 15, the first label stayed in 15, and 2 ended with a different answer from both. [Every verdict](census/data/disagreements.csv) has its reason.
+- **It found a real mistake.** One server's tools are listed but always refuse. Following that up also showed that my rule had missed tools named `manage_*`. I made [54 corrections](census/data/corrections.csv), and the share of tools that accept a key went from 1.8% to 2.1%.
+- **The rate above is the raw one.** The corrections don't change it.
+- **Against the declared annotations,** DeepSeek agreed with 42 of 47 `idempotentHint: true` claims, and with 53 of 70 `destructiveHint` values.
+- **Limits:** for PostHog, the list of other tools was cut off, which explains at least 3 disagreements. Both labellers are AI models, and no person has checked the labels.
 
 ## Benchmark
 
@@ -112,7 +131,32 @@ Nine faults, 1,000 trials each, with equal weight. Every strategy gets the same 
 - **The remaining 6.5% on lookup-only providers comes entirely from providers that took longer than their stated limit.** No client can fix that without a key.
 - **A durable workflow engine keeps its call IDs through a crash.** It would do better on `worker_crash` than "Key per call" does here.
 
-**Cost:** the proxy adds 1.9 ms per call at the median and 2.5 ms at the 95th percentile, over 500 calls on one PC. Extra agent turns and text are in the [full results](docs/benchmark.md). Real model tokens: [TBD], because the simulated agent follows a script.
+**Cost:** the proxy adds 2.0 ms per call at the median and 2.4 ms at the 95th percentile, over 500 calls on one PC.
+
+## With a real model
+
+The benchmark's agent is a script. Here DeepSeek (`deepseek-flash`, temperature 0) is the MCP client. It gets an invented support ticket and refund tools, once straight from the provider and once through Chronicle. There are 10 scenarios with three runs each, on real processes with injected faults.
+
+| DeepSeek as the agent | Straight to the provider | Through Chronicle |
+|---|---|---|
+| Runs with a duplicate or wrong refund | 8 of 30 | 0 of 30 |
+| Runs where a needed refund didn't happen | 0 of 30 | 6 of 30 |
+| ... of those, held back by Chronicle | n/a | 6 |
+| Runs that ended with an unknown outcome | not reported | 6 of 30 |
+| Runs that ended right | 22 of 30 | 24 of 30 |
+| Runs handed to a person | 8 of 30 | 15 of 30 |
+| Agent said DONE, but it wasn't | 3 of 30 | 0 of 30 |
+| Agent said DONE while the outcome was unknown | not reported | 0 of 30 |
+| Model calls per run, mean | 3.1 | 3.3 |
+| Tokens per run, mean | 2,311 | 3,268 |
+| Estimated cost per 100 runs | $0.058 | $0.065 |
+| Time per run, median / 95th percentile | 4.4 s / 5.2 s | 4.1 s / 7.5 s |
+
+- **DeepSeek is careful when it can be.** It used the provider's key on its own, and looked records up. Its duplicates came when a session was lost, and with a provider that offers neither.
+- **All 6 held-back refunds are the cost of the design.** Three never reached a provider that can't confirm it, and three were a second, identical refund that waited for approval.
+- **More runs end with a person:** 15 of 30, against 8. In some of them Chronicle had already confirmed the refund, and the model still asked for a check.
+- **This was the second held-out set.** In the first, before a fix, Chronicle also had 0 duplicates, but it used 69% more tokens instead of 41%, and handed over 17 runs. [Both results](docs/benchmark.md#with-a-real-model) are published.
+- **Limits:** 10 scenarios, one model, one kind of task. Three runs of one scenario are much alike, so this is a smoke test and not a rate you can expect in real use.
 
 ## What it can't do
 
@@ -131,7 +175,7 @@ Also:
 - **The faults are simulated and I chose how often they vary.** The intervals describe those simulations, not how often this happens in real use.
 - **One proxy, one upstream server, one SQLite file.** It hasn't been run in production.
 - **Lookup recovery can take minutes.** Many clients stop waiting before that. The agent's next call then continues the recovery.
-- **The census reads source with rules.** It can miss unusual code. Parameters couldn't be read for 68 of the 678 write tools in the random sample, although their text was searched for keys.
+- **The census reads source with rules.** It can miss unusual code. Parameters couldn't be read for 82 of the 680 write tools in the random sample, although their text was searched for keys. That share probably runs a little low.
 
 ## Who did what first
 
@@ -160,9 +204,10 @@ Needs Node 24 or later. The census also needs Python 3.13 and [uv](https://docs.
 ```sh
 npm ci --ignore-scripts
 npm run demo        # the refund story, in real processes
-npm test            # 61 tests
-npm run mutate      # breaks 63 safeguards one at a time
+npm test            # 69 tests
+npm run mutate      # breaks 67 safeguards one at a time
 npm run bench       # 195,000 trials, about 15 seconds
+npm run bench:llm -- dev   # DeepSeek as the agent, about $0.01. Needs DEEPSEEK_API_KEY
 ```
 
 To put it in front of your own server, copy [the example contract](examples/refunds.contract.json) and start:
@@ -171,17 +216,20 @@ To put it in front of your own server, copy [the example contract](examples/refu
 node src/proxy.ts --contract examples/refunds.contract.json --ledger ledger.db
 ```
 
-To repeat the census, run `python frame.py`, `python sample.py`, `uv run python extract.py`, `python classify.py` and `python report.py` in `census/`. The registry changes daily, so a new listing gives a new sample. `data/frame.csv` holds the one used here.
+To repeat the census, run `python frame.py`, `python sample.py`, `uv run python extract.py`, `python classify.py` and `python report.py` in `census/`. The second labeller is `python second_label.py`. The registry changes daily, so a new listing gives a new sample. `data/frame.csv` holds the one used here.
 
 ## Tests
 
-61 tests pass, including one that kills the proxy after the provider has acted. A script then breaks 63 safeguards one at a time, among them the intent hash, the duplicate check, the resend rules and the approval binding. A test catches every one. Tests also check that the tables in this README match the data.
+69 tests pass, including one that kills the proxy after the provider has acted. A script then breaks 67 safeguards one at a time, among them the intent hash, the duplicate check, the resend rules and the approval binding. A test catches every one. Tests also check that the tables in this README match the data.
 
 ## Business impact
 
 | Metric | Before | After | How measured |
 |---|---|---|---|
-| Time spent finding and reversing duplicates | [TBD] | [TBD] | Needs a real team's baseline |
+| Duplicate refunds, DeepSeek as the agent | 8 of 30 runs | 0 of 30 runs | Second held-out set, invented tickets |
+| Refunds held back by mistake | 0 of 30 runs | 6 of 30 runs | The same runs |
+
+Time saved isn't measured. That needs a baseline from a real team.
 
 ## More
 

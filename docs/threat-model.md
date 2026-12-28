@@ -19,7 +19,7 @@ One business intention should cause at most one effect at the provider, or a per
 |---|---|---|
 | **Semantic duplicate:** the same intention in other words or through a sibling tool | Identity comes from declared, normalised fields and a tool family | Splitting an amount, or naming the resource by another ID, looks like a new intention |
 | **Re-plan duplicate:** new call ID after a lost answer or crash | Call IDs are logged but never used as identity | An agent with another actor name has separate intents |
-| **Two copies at once** | One database transaction decides. The second copy is told that the first is running | A copy made between Chronicle and the provider. Only a provider key stops that |
+| **Two copies at once** | One database transaction decides. The second copy waits for the first, and gets its outcome | A copy made between Chronicle and the provider. Only a provider key stops that |
 | **Two workers** | A lease with a one-time token. A worker that lost its lease can't start a send or record an outcome | A request that already left can't be recalled |
 | **Stale read:** the lookup doesn't show the record yet | "Not found" permits a resend only after the provider's stated limit | If the provider is slower than its limit, a duplicate happens. This was 25% of `stale_read` trials |
 | **Wrong record matched** | Records already tied to another operation are skipped, and so are records older than the send if the contract names a time field. Two matches need a person | A person who makes the same refund by hand at the same time may be taken for ours. Clock differences can hide a record |

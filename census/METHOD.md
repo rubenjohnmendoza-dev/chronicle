@@ -71,9 +71,13 @@ resamples repositories.
 4. **Every write tool that claims to be read-only was read,** which the method didn't ask for. All were mistakes in the write rule and were relabelled. Similar mistakes in tools *without* that annotation were not corrected. The rule check suggests about 6% of flagged writes.
 5. **Compensation is not an upper bound,** as the method said. The check found that the rule misses some (7 of 11 found).
 6. **Extraction coverage** was compared with simple text counts in 12 random repositories. No clear gap was seen. This was a rough look, not a measured recall.
-7. **Parameters that couldn't be read** (68 of 678 random, 590 of 1,156 top) are counted as "no key", unless a search of the tool's source and its schemas found a key-like name. Every such name was read.
+7. **Parameters that couldn't be read** (82 of 680 random, 590 of 1,158 top) are counted as "no key", unless a search of the tool's source and its schemas found a key-like name. Every such name was read.
 
 One more parameter, Google Drive's `pregeneratedId`, can make a retry safe but isn't documented that way in the tool, so it isn't counted.
+
+8. **A second labeller was added.** DeepSeek labelled 166 tools: all 50 from the lookup and undo check, every keyed tool, 28 idempotency claims, 7 removals, 25 corrected reads and 30 from the write check. The sample, prompt and first labels were fixed before the run. Its list of a server's other tools was limited to 30,000 characters, which cut off PostHog's.
+9. **54 corrections** followed. 11 came straight from the second labeller, 41 from looking for the same mistakes elsewhere, and 2 from reading a disputed claim again. They include 16 tools that always refuse, and 18 `manage` tools that the rule had called reads. The lists of verbs were not changed, so a new run needs the same corrections.
+10. **Key-like names on tools labelled as reads** were also read. The method had only covered writes. That found 4 more keyed tools.
 
 ## Files
 
@@ -85,5 +89,9 @@ One more parameter, Google Drive's `pregeneratedId`, can make a retry safe but i
 | `data/no-tools.csv` | Sampled repositories with no extracted tools |
 | `data/review.csv` | Labels set by reading, with the reason and the source line |
 | `data/validation.csv` | Tools labelled by reading before the rule's label was shown |
+| `data/second-sample.csv`, `data/second-labels.csv` | What the second labeller was asked, and what it answered |
+| `data/first-labels.csv` | The first reader's labels for those tools, before any correction |
+| `data/agreement.json`, `data/disagreements.csv` | The comparison, and a verdict for each disagreement |
+| `data/corrections.csv` | Labels changed afterwards, with the reason. These win over `review.csv` |
 | `data/controlled.csv` | Reference server tools called twice |
 | `data/summary.json` | The totals and intervals |

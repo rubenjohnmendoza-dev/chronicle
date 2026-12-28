@@ -12,7 +12,7 @@ It stands between an AI assistant and a system that changes things, such as refu
 |---|---|---|
 | `executed` | Done | Nothing |
 | `replayed` | It was already done, so it wasn't sent again | Nothing, unless a second one was really wanted |
-| `in_flight` | The first request is still running | Wait a minute |
+| `in_flight` | The first request is still running, and Chronicle has already waited for it | Wait a minute, then ask again |
 | `outcome_unknown` | It may or may not have happened | **Check it.** See below |
 | `approval_required` | A person must decide first | Approve or deny |
 | `not_executed` | The provider refused it | Fix the request |
