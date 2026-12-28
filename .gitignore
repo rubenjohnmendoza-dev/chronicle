@@ -5,3 +5,4 @@ __pycache__/
 *.db-*
 census/cache/
 .env*
+effects.jsonl

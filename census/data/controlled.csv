@@ -1,0 +1,12 @@
+server,version,tool,claims_idempotent,second_call_changed_state,first_result,second_result,verdict
+filesystem,2.6.0,copy_file,true,no,ok,error,holds
+filesystem,2.6.0,create_directory,true,no,ok,ok,holds
+filesystem,2.6.0,edit_file,false,yes,ok,ok,correctly not claimed
+filesystem,2.6.0,move_file,false,no,ok,error,safe here, but not claimed
+filesystem,2.6.0,write_file,true,no,ok,ok,holds
+memory,2.2.4,add_observations,true,no,ok,ok,holds
+memory,2.2.4,create_entities,true,no,ok,ok,holds
+memory,2.2.4,create_relations,true,no,ok,ok,holds
+memory,2.2.4,delete_entities,true,no,ok,ok,holds
+memory,2.2.4,delete_observations,true,no,ok,ok,holds
+memory,2.2.4,delete_relations,true,no,ok,ok,holds

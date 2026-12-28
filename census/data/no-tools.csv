@@ -1,0 +1,37 @@
+stratum,repo,reason
+top,Panniantong/Agent-Reach,uses MCP but no tool was extracted
+top,heygen-com/hyperframes,no MCP code found in the files read
+top,D4Vinci/Scrapling,uses MCP but no tool was extracted
+top,tashfeenahmed/freellmapi,uses MCP but no tool was extracted
+top,microsoft/playwright-mcp,no MCP code found in the files read
+top,dgtlmoon/changedetection.io,uses MCP but no tool was extracted
+top,oraios/serena,uses MCP but no tool was extracted
+top,agentskills/agentskills,no MCP code found in the files read
+random,kobiton/automate,no MCP code found in the files read
+random,Jerryolo/pos-connect,uses MCP but no tool was extracted
+random,pipeworx-io/mcp-oh-medicaid-rates,uses MCP but no tool was extracted
+random,benthepythondev00/feedrail-x-twitter-profile-mcp,uses MCP but no tool was extracted
+random,pipeworx-io/mcp-sdmx-structure,uses MCP but no tool was extracted
+random,TONresistor/resistance-tools-mcp,uses MCP but no tool was extracted
+random,pipeworx-io/mcp-dubai-communities,uses MCP but no tool was extracted
+random,hec-ovi/websearch-skill,uses MCP but no tool was extracted
+random,pipeworx-io/mcp-nso-vn,uses MCP but no tool was extracted
+random,charmshots/mcp-server,no MCP code found in the files read
+random,PabloG6/pdfparse-integrations,no MCP code found in the files read
+random,cybersora9/pycodemath,uses MCP but no tool was extracted
+random,pipeworx-io/mcp-cbr-ru,uses MCP but no tool was extracted
+random,alongkornonline2019/forge-mcp,uses MCP but no tool was extracted
+random,rcarloc/shopify-price-stock-delta-monitor,no MCP code found in the files read
+random,aidenerdogan/facetsieve,uses MCP but no tool was extracted
+random,fatemcp/daymaster,no MCP code found in the files read
+random,DarkhorseOne/mcp-servers,uses MCP but no tool was extracted
+random,ConvergedHub/convergedhub-mcp,no MCP code found in the files read
+random,pipeworx-io/mcp-climatiq,uses MCP but no tool was extracted
+random,EntergramCRM/Telegram-MCP,uses MCP but no tool was extracted
+random,Docat0209/mcp-graphql,uses MCP but no tool was extracted
+random,vibeFrontier/meterproof,no MCP code found in the files read
+random,crisphive/crisphive-mcp,uses MCP but no tool was extracted
+random,pipeworx-io/mcp-marine,uses MCP but no tool was extracted
+random,getsales-io/outreach-mcp,no MCP code found in the files read
+random,Marginpad/sdk,no MCP code found in the files read
+random,VSNEWS/VSNEWS,no MCP code found in the files read

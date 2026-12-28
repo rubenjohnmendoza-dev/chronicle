@@ -1,0 +1,69 @@
+{
+  "tenant": "acme",
+  "actor": "support-agent",
+  "upstream": {
+    "command": "node",
+    "args": [
+      "bench/provider.ts",
+      "key",
+      "effects.jsonl"
+    ]
+  },
+  "timeoutMs": 30000,
+  "leaseSlackMs": 10000,
+  "waitBudgetMs": 180000,
+  "tools": {
+    "issue_refund": {
+      "effect": "write",
+      "family": "refund",
+      "identity": {
+        "order": {
+          "arg": "order_id",
+          "normalize": "id_ignore_case"
+        },
+        "amount": {
+          "arg": "amount",
+          "normalize": "money"
+        }
+      },
+      "windowMs": 86400000,
+      "provider": {
+        "kind": "key",
+        "in": "argument",
+        "name": "idempotency_key",
+        "retentionMs": 86400000
+      },
+      "definiteErrors": [
+        "ORDER_NOT_FOUND",
+        "INVALID"
+      ],
+      "approval": "never"
+    },
+    "credit_order": {
+      "effect": "write",
+      "family": "refund",
+      "identity": {
+        "order": {
+          "arg": "order_ref",
+          "normalize": "id_ignore_case"
+        },
+        "amount": {
+          "arg": "amount",
+          "normalize": "money"
+        }
+      },
+      "windowMs": 86400000,
+      "provider": {
+        "kind": "key",
+        "in": "argument",
+        "name": "idempotency_key",
+        "retentionMs": 86400000
+      },
+      "definiteErrors": [
+        "ORDER_NOT_FOUND",
+        "INVALID"
+      ],
+      "approval": "never"
+    }
+  }
+}

@@ -4,7 +4,7 @@ import { isMainThread, parentPort, Worker, workerData } from "node:worker_thread
 import { FAULTS, KINDS, STRATEGIES, trial, type Fault, type Strategy, type Trial } from "./sim.ts";
 import type { Kind } from "./provider.ts";
 
-const TRIALS = Number(process.env["TRIALS"] ?? 400), SEED = 20261228;
+const TRIALS = Number(process.env["TRIALS"] ?? 1000), SEED = 20261228;
 
 export function wilson(k: number, n: number): [number, number] {
   const z = 1.959964, p = k / n, d = 1 + (z * z) / n, c = p + (z * z) / (2 * n), h = z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n));

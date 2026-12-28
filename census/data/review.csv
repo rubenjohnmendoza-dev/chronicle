@@ -1,0 +1,239 @@
+repo,tool,field,value,evidence,source
+AINRA-organization/ainra,ainra_revoke,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",packages/mcp/src/tools.mjs:341
+AmitGurbani/mcp-server-woocommerce,update_brand,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tools/brands.ts:93
+AmitGurbani/mcp-server-woocommerce,update_category,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tools/categories.ts:96
+AmitGurbani/mcp-server-woocommerce,update_coupon,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tools/coupons.ts:112
+AmitGurbani/mcp-server-woocommerce,update_customer,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tools/customers.ts:129
+AmitGurbani/mcp-server-woocommerce,update_order,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tools/orders.ts:163
+AmitGurbani/mcp-server-woocommerce,update_payment_gateway,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tools/payment-gateways.ts:59
+AmitGurbani/mcp-server-woocommerce,update_product,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tools/products.ts:194
+AmitGurbani/mcp-server-woocommerce,update_product_review,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tools/reviews.ts:82
+AmitGurbani/mcp-server-woocommerce,update_setting,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tools/settings.ts:54
+AmitGurbani/mcp-server-woocommerce,update_shipping_zone,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tools/shipping.ts:79
+AmitGurbani/mcp-server-woocommerce,update_shipping_zone_method,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tools/shipping.ts:161
+AmitGurbani/mcp-server-woocommerce,update_tag,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tools/tags.ts:88
+AmitGurbani/mcp-server-woocommerce,update_tax_rate,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tools/taxes.ts:161
+AmitGurbani/mcp-server-woocommerce,update_variation,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tools/variations.ts:134
+AmitGurbani/mcp-server-woocommerce,update_webhook,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tools/webhooks.ts:98
+ChromeDevTools/chrome-devtools-mcp,open_devtools,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",src/tools/comments.ts:22
+ChromeDevTools/chrome-devtools-mcp,reveal_in_devtools,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",src/tools/comments.ts:203
+KyuRish/trading212-mcp-server,cancel_order,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/trading212_mcp_server/tools/trading.py:170
+KyuRish/trading212-mcp-server,delete_pie,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/trading212_mcp_server/tools/pies.py:149
+Mason-Levyy/garmin-personal-mcp,garmin_download_activity,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/garmin_personal_mcp/server.py:691
+Mason-Levyy/garmin-personal-mcp,garmin_get_heart_rate,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",src/garmin_personal_mcp/server.py:247
+Mason-Levyy/garmin-personal-mcp,garmin_get_heart_rate_zones,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",src/garmin_personal_mcp/server.py:721
+PostHog/posthog,access-control-default-rule-set-prepare,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/access_control.ts:117
+PostHog/posthog,access-control-member-rule-set-prepare,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/access_control.ts:354
+PostHog/posthog,access-control-role-rule-set-prepare,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/access_control.ts:607
+PostHog/posthog,aeo-prompts-topics-remove,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/aeo.ts:1132
+PostHog/posthog,announcements-create-prepare,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/customer_analytics.ts:783
+PostHog/posthog,autoresearch-resolve-template-create,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/autoresearch.ts:382
+PostHog/posthog,autoresearch-training-runs-artifacts-get-create,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/autoresearch.ts:646
+PostHog/posthog,autoresearch-validate-create,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/autoresearch.ts:996
+PostHog/posthog,canvas-validate-create,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/canvas.ts:676
+PostHog/posthog,change-requests-approve-prepare,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/platform_features.ts:222
+PostHog/posthog,change-requests-reject-prepare,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/platform_features.ts:368
+PostHog/posthog,code-review-approvals-repositories-update,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/stamphog.ts:235
+PostHog/posthog,cohorts-realtime-join-prepare,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/cohorts.ts:212
+PostHog/posthog,comment-count,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/platform_features.ts:436
+PostHog/posthog,comment-get,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/platform_features.ts:454
+PostHog/posthog,comment-thread,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/platform_features.ts:472
+PostHog/posthog,comments-send-to-slack-prepare,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/platform_features.ts:669
+PostHog/posthog,comments-unlink-slack-thread-prepare,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",services/mcp/src/tools/generated/platform_features.ts:746
+PostHog/posthog,context-wiki-channel-resolve,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",services/mcp/src/tools/generated/context_layer.ts:17
+PostHog/posthog,conversations-views-update,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/conversations.ts:587
+PostHog/posthog,custom-property-definitions-destroy,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/customer_analytics.ts:940
+PostHog/posthog,dashboard-insights-run,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/dashboards.ts:391
+PostHog/posthog,dashboard-widgets-run,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/dashboards.ts:832
+PostHog/posthog,data-catalog-metric-approve-prepare,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",services/mcp/src/tools/generated/data_catalog.ts:229
+PostHog/posthog,data-catalog-metric-delete-prepare,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/data_catalog.ts:360
+PostHog/posthog,data-catalog-metric-run,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/data_catalog.ts:421
+PostHog/posthog,data-catalog-relationship-accept-prepare,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/data_catalog.ts:549
+PostHog/posthog,data-catalog-relationship-reject-prepare,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/data_catalog.ts:672
+PostHog/posthog,data-warehouse-source-connect-link,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/warehouse_sources.ts:22
+PostHog/posthog,endpoint-run,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/endpoints.ts:199
+PostHog/posthog,engineering-analytics-run-failure-logs,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/engineering_analytics.ts:139
+PostHog/posthog,error-tracking-grouping-rules-update,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/error_tracking.ts:288
+PostHog/posthog,error-tracking-platform-alerts-delete,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/platform_alerts.ts:49
+PostHog/posthog,error-tracking-severity-rules-update,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/error_tracking.ts:708
+PostHog/posthog,events-retention-update-prepare,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/product_analytics.ts:429
+PostHog/posthog,exec-read,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/hono/instructions.ts:182
+PostHog/posthog,experiment-holdouts-destroy,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/experiments.ts:668
+PostHog/posthog,experiment-setup-context,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",services/mcp/src/tools/generated/experiments.ts:1322
+PostHog/posthog,experiments-session-event-deltas-create,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/experiments.ts:1738
+PostHog/posthog,external-data-destinations-connect-link,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/warehouse_destinations.ts:51
+PostHog/posthog,external-data-schemas-delete-data,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/warehouse_sources.ts:136
+PostHog/posthog,external-data-schemas-incremental-fields-create,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",services/mcp/src/tools/generated/warehouse_sources.ts:215
+PostHog/posthog,feature-flag-restore,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/feature_flags.ts:453
+PostHog/posthog,feature-flags-test-evaluation-create,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/feature_flags.ts:1000
+PostHog/posthog,feature-flags-user-blast-radius-create,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/feature_flags.ts:1038
+PostHog/posthog,feature-requests-create,accepts_key,yes,"idempotency_key, documented for retries",services/mcp/src/tools/generated/customer_analytics.ts:1894
+PostHog/posthog,file-download-batch-exports-count-rows-create,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/batch_exports.ts:239
+PostHog/posthog,identity-provider-configs-create-prepare,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",services/mcp/src/tools/generated/core.ts:177
+PostHog/posthog,identity-provider-configs-destroy-prepare,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/core.ts:292
+PostHog/posthog,identity-provider-configs-partial-update-prepare,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/core.ts:391
+PostHog/posthog,identity-provider-configs-scim-token-create-prepare,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/core.ts:529
+PostHog/posthog,inbox-report-artefacts-update,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/signals.ts:578
+PostHog/posthog,inbox-reports-create,accepts_key,yes,"idempotency_key, documented for retries",services/mcp/src/tools/generated/signals.ts:828
+PostHog/posthog,inbox-reports-plan-step-dependencies-update,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/signals.ts:1166
+PostHog/posthog,inbox-reports-update,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/signals.ts:1376
+PostHog/posthog,inbox-reviewer-exclusions-update,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/signals.ts:1503
+PostHog/posthog,integrations-push-tokens-create,idempotent_claim,unclear,registers device tokens; effect of a repeat not stated,services/mcp/src/tools/generated/integrations.ts:372
+PostHog/posthog,learn,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/hono/instructions.ts:218
+PostHog/posthog,llma-dataset-item-update,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/ai_observability.ts:527
+PostHog/posthog,llma-evaluation-report-create,idempotent_claim,unclear,creates a report configuration; no duplicate check is described,services/mcp/src/tools/generated/ai_observability.ts:1274
+PostHog/posthog,llma-offline-experiment-complete,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/ai_observability.ts:1628
+PostHog/posthog,llma-offline-experiment-update,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/ai_observability.ts:2266
+PostHog/posthog,logs-alerts-simulate-create,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/logs.ts:481
+PostHog/posthog,logs-facet-values-create,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/logs.ts:741
+PostHog/posthog,logs-services-create,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/logs.ts:897
+PostHog/posthog,marketing-analytics-setup-plan,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/marketing_analytics.ts:192
+PostHog/posthog,mcp-analytics-sessions-generate-intent,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/mcp_analytics.ts:66
+PostHog/posthog,notebooks-run-cell-result,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",services/mcp/src/tools/generated/notebooks.ts:406
+PostHog/posthog,organization-events-retention-update-prepare,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/product_analytics.ts:976
+PostHog/posthog,places-icon-update,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/today.ts:99
+PostHog/posthog,places-items-remove,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/today.ts:197
+PostHog/posthog,places-update,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/today.ts:275
+PostHog/posthog,platform-alerts-partial-update,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/alerts_platform.ts:102
+PostHog/posthog,proxy-diagnose,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/proxy-records.ts:55
+PostHog/posthog,pull-requests,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/engineering_analytics.ts:303
+PostHog/posthog,release-get,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/release.ts:79
+PostHog/posthog,releases-suggest-for-flag,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/release.ts:216
+PostHog/posthog,scout-emit-report,accepts_key,yes,"idempotency_key, documented for retries",services/mcp/src/tools/generated/signals.ts:2424
+PostHog/posthog,scout-send-message,accepts_key,yes,"dedupe_key, documented for retries",services/mcp/src/tools/generated/signals.ts:3428
+PostHog/posthog,scout-trial-archive,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/signals.ts:3513
+PostHog/posthog,scout-trial-resume,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/signals.ts:3730
+PostHog/posthog,scout-trial-setup,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/signals.ts:3756
+PostHog/posthog,signals-scout-emit-report,accepts_key,yes,"idempotency_key, documented for retries",services/mcp/src/tools/generated/signals.ts:4225
+PostHog/posthog,streamlit-apps-stop,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/streamlit_apps.ts:307
+PostHog/posthog,supabase-auth-emails-settings-update,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/messaging.ts:326
+PostHog/posthog,task-context-wiki-channel-resolve,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",services/mcp/src/tools/generated/context_layer.ts:94
+PostHog/posthog,tasks-config-agent-instructions-create,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/tasks.ts:264
+PostHog/posthog,tasks-create,accepts_key,yes,"idempotency_key, documented for retries",services/mcp/src/tools/generated/tasks.ts:387
+PostHog/posthog,vision-alerts-delete,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/replay_vision.ts:99
+PostHog/posthog,vision-alerts-reset,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/replay_vision.ts:264
+PostHog/posthog,vision-requests-create,accepts_key,yes,"idempotency_key, documented for retries",services/mcp/src/tools/generated/replay_vision.ts:693
+PostHog/posthog,vision-scanners-dashboard-create,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",services/mcp/src/tools/generated/replay_vision.ts:1058
+PostHog/posthog,warehouse-migration-connect-link,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/warehouse_sources.ts:1358
+PostHog/posthog,warehouse-suggestions-accept-prepare,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/warehouse_suggestions.ts:33
+PostHog/posthog,wizard-install-start,accepts_key,yes,"idempotency_key, documented for retries",services/mcp/src/tools/generated/wizard.ts:13
+PostHog/posthog,workflows-send-email-prepare,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/email_templates.ts:284
+PostHog/posthog,workflows-send-email-template-prepare,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",services/mcp/src/tools/generated/email_templates.ts:406
+airshiplabs/plaintask,sync_status,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",apps/cli/src/mcp.ts:91
+awesome-aeco/p6xer-mcp-server,run_dcma_14_assessment,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",src/p6xer_mcp_server/server.py:962
+ccxt/ccxt,cancel_all_orders,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",mcp/ts/tools/trade.ts:259
+ccxt/ccxt,cancel_order,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",mcp/ts/tools/trade.ts:225
+ccxt/ccxt,live_update,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",mcp/ts/tools/live.ts:177
+claymore666/ccu-mcp,acknowledge_service_messages,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tools/diagnostics.ts:152
+claymore666/ccu-mcp,delete_system_variable,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tools/control.ts:671
+claymore666/ccu-mcp,put_paramset,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tools/control.ts:105
+claymore666/ccu-mcp,set_system_variable,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tools/control.ts:188
+claymore666/ccu-mcp,set_value,idempotent_claim,unclear,"sets a value, but some device datapoints are button presses",src/tools/control.ts:24
+claymore666/ccu-mcp,setup_probe,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",src/tools/setup.ts:200
+claymore666/ccu-mcp,setup_status,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",src/tools/setup.ts:139
+claymore666/ccu-mcp,setup_test,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",src/tools/setup.ts:358
+depilot-work/depilot,create_manager,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",insight/agent/relayer.ts:163
+depilot-work/depilot,executor_cancel,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",insight/agent/executor.ts:135
+depilot-work/depilot,prepare_create_manager,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",insight/agent/tools.ts:235
+depilot-work/depilot,prepare_deposit,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",insight/agent/tools.ts:206
+depilot-work/depilot,prepare_set_operator,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",insight/agent/tools.ts:192
+depilot-work/depilot,prepare_withdraw,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",insight/agent/tools.ts:220
+depilot-work/depilot,setup_from_manager_url,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",mcp/server.ts:161
+dpshde/interleaf,leaf_patch,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",worker/mcp.ts:173
+dpshde/interleaf,leaf_put,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",worker/mcp.ts:188
+embeddedci-com/embeddedci-python,can_write,write,yes,blind check: queues a CAN frame,packages/embeddedci-mcp/src/embeddedci_mcp/server.py:3770
+embeddedci-com/embeddedci-python,capture_adc,write,no,blind check: captures a measurement,packages/embeddedci-mcp/src/embeddedci_mcp/server.py:2984
+erenemrearik/iphone-relay-mcp,queue_status,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",src/server.ts:121
+every-app/open-seo,set_google_analytics_property,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/server/mcp/tools/google-connection-tools.ts:330
+every-app/open-seo,set_search_console_site,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/server/mcp/tools/google-connection-tools.ts:179
+finlynq/finlynq,replace_splits,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",mcp-server/register-core-tools.ts:2718
+groove79/kmcp,hwp_to_markdown,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",packages/hwp/src/server.ts:18
+joe-shenouda/pg-migration-skill,rewrite_migration_sql,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",mcp-server/src/index.ts:381
+koala73/worldmonitor,generate_forecasts,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",api/mcp/registry/rpc-tools.ts:3883
+koala73/worldmonitor,open_country_brief,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",api/mcp/registry/country-view.ts:190
+koala73/worldmonitor,open_news_dashboard,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",api/mcp/registry/news-dashboard.ts:43
+koala73/worldmonitor,pin_investigation,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",api/mcp/registry/_investigations-tools.ts:475
+koala73/worldmonitor,prepare_travel_risk_assessment,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",api/mcp/registry/travel-risk-tool.ts:452
+koala73/worldmonitor,vote_investigation,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",api/mcp/registry/_investigations-tools.ts:532
+lonniev/roastify-mcp,add_design_element,accepts_key,yes,client_req_id is documented as an idempotency key,src/roastify_mcp/server.py:1054
+lonniev/roastify-mcp,generate_artwork,accepts_key,yes,client_req_id is documented as an idempotency key,src/roastify_mcp/server.py:610
+mitkas/spaceweaver-mcp,set_up_spaceweaver,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",mcpb/server/index.js:56
+modelcontextprotocol/servers,add_observations,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/memory/index.ts:2045
+modelcontextprotocol/servers,convert_time,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",src/time/src/mcp_server_time/server.py:479
+modelcontextprotocol/servers,copy_file,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/filesystem/server.ts:1125
+modelcontextprotocol/servers,create_directory,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/filesystem/server.ts:791
+modelcontextprotocol/servers,create_entities,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/memory/index.ts:1943
+modelcontextprotocol/servers,create_relations,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/memory/index.ts:1994
+modelcontextprotocol/servers,delete_directory,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/filesystem/server.ts:1219
+modelcontextprotocol/servers,delete_entities,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/memory/index.ts:2095
+modelcontextprotocol/servers,delete_file,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/filesystem/server.ts:1197
+modelcontextprotocol/servers,delete_observations,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/memory/index.ts:2133
+modelcontextprotocol/servers,delete_relations,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/memory/index.ts:2186
+modelcontextprotocol/servers,log,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",src/git/src/mcp_server_git/server.py:1811
+modelcontextprotocol/servers,open_nodes,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",src/memory/index.ts:2298
+modelcontextprotocol/servers,trigger-list-changed,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",src/everything/tools/trigger-list-changed.ts:52
+modelcontextprotocol/servers,trigger-log-messages,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",src/everything/tools/trigger-log-messages.ts:58
+modelcontextprotocol/servers,trigger-long-running-operation,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",src/everything/tools/trigger-long-running-operation.ts:50
+modelcontextprotocol/servers,trigger-resource-update,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",src/everything/tools/trigger-resource-update.ts:54
+modelcontextprotocol/servers,write_file,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/filesystem/server.ts:679
+paperclipai/paperclip,add,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",server/src/services/tool-access.ts:289
+paperclipai/paperclip,auth0_update_user,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",server/src/services/connectors/auth0/catalog.ts:155
+paperclipai/paperclip,bunny_net_purge_pull_zone_cache,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",server/src/services/connectors/bunny-net/catalog.ts:188
+paperclipai/paperclip,bunny_net_purge_url,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",server/src/services/connectors/bunny-net/catalog.ts:221
+paperclipai/paperclip,cancellable,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",packages/kv-demo-mcp-server/src/tasks/tools.ts:38
+paperclipai/paperclip,copy_file,accepts_key,no,pregeneratedId names the new file; not documented as a retry key,server/src/google-workspace-rest-tools/drive/copy-file.ts:34
+paperclipai/paperclip,create_file,accepts_key,no,pregeneratedId names the new file; not documented as a retry key,server/src/google-workspace-rest-tools/drive/create-file.ts:129
+paperclipai/paperclip,delete_event,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",server/src/google-workspace-rest-tools/calendar/delete-event.ts:53
+paperclipai/paperclip,download_file_content,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",server/src/google-workspace-rest-tools/drive/download-file-content.ts:15
+paperclipai/paperclip,expires,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",packages/kv-demo-mcp-server/src/tasks/tools.ts:47
+paperclipai/paperclip,geoapify_geocode_reverse,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",server/src/services/connectors/geoapify/catalog.ts:50
+paperclipai/paperclip,geoapify_ip_geolocation,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",server/src/services/connectors/geoapify/catalog.ts:104
+paperclipai/paperclip,open_meteo_geocode_location,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",server/src/services/connectors/open-meteo/catalog.ts:31
+paperclipai/paperclip,open_meteo_get_air_quality,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",server/src/services/connectors/open-meteo/catalog.ts:133
+paperclipai/paperclip,open_meteo_get_forecast,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",server/src/services/connectors/open-meteo/catalog.ts:77
+paperclipai/paperclip,open_meteo_get_historical_weather,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",server/src/services/connectors/open-meteo/catalog.ts:173
+paperclipai/paperclip,opencage_forward_geocode,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",server/src/services/connectors/opencage/catalog.ts:29
+paperclipai/paperclip,opencage_get_rate_limit,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",server/src/services/connectors/opencage/catalog.ts:65
+paperclipai/paperclip,opencage_reverse_geocode,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",server/src/services/connectors/opencage/catalog.ts:47
+paperclipai/paperclip,positionstack_forward_geocode,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",server/src/services/connectors/positionstack/catalog.ts:28
+paperclipai/paperclip,positionstack_reverse_geocode,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",server/src/services/connectors/positionstack/catalog.ts:74
+paperclipai/paperclip,respond_to_event,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",server/src/google-workspace-rest-tools/calendar/respond-to-event.ts:57
+paperclipai/paperclip,screenshotone_take,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",server/src/services/connectors/screenshotone/catalog.ts:32
+paperclipai/paperclip,shodan_dns_resolve,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",server/src/services/connectors/shodan/catalog.ts:35
+paperclipai/paperclip,slow_report,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",packages/kv-demo-mcp-server/src/tasks/tools.ts:8
+paperclipai/paperclip,update_event,idempotent_claim,unclear,"sets absolute fields, but notifies attendees on each change unless told not to",server/src/google-workspace-rest-tools/calendar/update-event.ts:211
+paperclipai/paperclip,will_fail,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",packages/kv-demo-mcp-server/src/tasks/tools.ts:29
+reactive-resume/reactive-resume,open_account_settings,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",packages/mcp/src/parity.ts:500
+ruvnet/ruflo,config_get,write,no,blind check: reads configuration,v3/@claude-flow/cli/src/mcp-tools/config-tools.ts:249
+ruvnet/ruflo,mission_create,accepts_key,yes,requestId is documented as a caller-chosen idempotency key,v3/@claude-flow/cli/src/mcp-tools/mission-tools.ts:39
+ruvnet/ruflo,mission_plan,accepts_key,yes,requestId is documented as a caller-chosen idempotency key,v3/@claude-flow/cli/src/mcp-tools/mission-tools.ts:46
+ruvnet/ruflo,mission_request_action,accepts_key,yes,requestId is documented as a caller-chosen idempotency key,v3/@claude-flow/cli/src/mcp-tools/mission-tools.ts:75
+sickn33/agentic-awesome-skills,compose_stack,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",tools/lib/aas-v1/mcp/server.js:300
+sickn33/agentic-awesome-skills,open_workbench,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",apps/aas-plugin/src/server.mjs:8
+simoncoombes/tradefloor,build_universe,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",python/tradefloor/mcp.py:3175
+simoncoombes/tradefloor,close_session,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",python/tradefloor/mcp.py:5091
+simoncoombes/tradefloor,run_stress_scenario,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",python/tradefloor/mcp.py:2669
+simoncoombes/tradefloor,session_rewind,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",python/tradefloor/mcp.py:5048
+tedix-hq/tedix,manage_cron_jobs,write,yes,blind check: manages cron jobs,apps/mcp/src/mcp/aggregate-tedis-messaging.ts:18
+tedix-hq/tedix,settings_update,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",apps/cms/src/agent/cms-external-agent-tools.ts:237
+tedix-hq/tedix,theme_publish_receipt,write,no,"read: every write tool that claims to be read-only was checked; this one validates, queries, links or simulates",apps/cms/src/agent/tools-deploy-routes.ts:102
+tedix-hq/tedix,update_redirect,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",apps/cms/src/agent/cms-external-agent-tools.ts:261
+tedix-hq/tedix,work.interaction.requested,write,no,"blind check: an event description, not a tool",apps/mcp/src/work-event-definitions.ts:253
+tldraw/tldraw,move_page,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",apps/dotcom/sync-worker/src/routes/tla/boardTools.ts:3192
+tldraw/tldraw,rename_board,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",apps/dotcom/sync-worker/src/routes/tla/boardTools.ts:2677
+tldraw/tldraw,rename_page,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",apps/dotcom/sync-worker/src/routes/tla/boardTools.ts:3141
+xiangsi-max/antigravity-codex-conductor,codex_cancel,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tool-definitions.js:542
+xiangsi-max/antigravity-codex-conductor,codex_open_console,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",src/tool-definitions.js:772
+xiangsi-max/antigravity-codex-conductor,codex_set_collab_mode,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tool-definitions.js:590
+xiangsi-max/antigravity-codex-conductor,codex_set_model,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tool-definitions.js:664
+xiangsi-max/antigravity-codex-conductor,codex_set_provider,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tool-definitions.js:567
+xiangsi-max/antigravity-codex-conductor,codex_ui_cancel_task,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tool-definitions.js:823
+xiangsi-max/antigravity-codex-conductor,codex_ui_clear_finished,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tool-definitions.js:842
+xiangsi-max/antigravity-codex-conductor,codex_ui_clear_telemetry,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tool-definitions.js:949
+xiangsi-max/antigravity-codex-conductor,codex_ui_set_collab_mode,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tool-definitions.js:881
+xiangsi-max/antigravity-codex-conductor,codex_ui_set_model,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tool-definitions.js:1053
+xiangsi-max/antigravity-codex-conductor,codex_ui_set_provider,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tool-definitions.js:858
+xiangsi-max/antigravity-codex-conductor,codex_ui_update_settings,idempotent_claim,supported,"read: absolute set, delete or cancel by ID, or an explicit duplicate check",src/tool-definitions.js:901
+yamadashy/repomix,attach_packed_output,write,no,"read: retrieves, computes, opens a view or prepares without changing outside state",src/mcp/tools/attachPackedOutputTool.ts:288
+yamadashy/repomix,generate_skill,idempotent_claim,unclear,writes a skill folder; behaviour on a second run not settled by the source read,src/mcp/tools/generateSkillTool.ts:52
+simstudioai/sim,purge_cache,write,no,"read: a fixture inside an integration test, not a shipped tool",apps/sim/lib/workflows/application/dry-run.integration.ts:1468

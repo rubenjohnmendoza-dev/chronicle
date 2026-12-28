@@ -1,0 +1,310 @@
+{
+  "random": {
+    "repos": 120,
+    "repos_with_tools": 92,
+    "tools": 1899,
+    "repos_with_writes": 51,
+    "write_tools": 678,
+    "largest_repo_share_of_writes": 0.229,
+    "measures": {
+      "accepts an idempotency key": {
+        "tools": 12,
+        "share": 0.0177,
+        "ci_by_repo": [
+          0.0058,
+          0.0321
+        ],
+        "mean_of_repos": 0.0296,
+        "repos_with_any": 6,
+        "repo_share": 0.1176,
+        "repo_ci": [
+          0.0551,
+          0.2338
+        ]
+      },
+      "has a lookup tool (upper bound)": {
+        "tools": 579,
+        "share": 0.854,
+        "ci_by_repo": [
+          0.7644,
+          0.9108
+        ],
+        "mean_of_repos": 0.7187,
+        "repos_with_any": 41,
+        "repo_share": 0.8039,
+        "repo_ci": [
+          0.6754,
+          0.8898
+        ]
+      },
+      "has an undo tool": {
+        "tools": 143,
+        "share": 0.2109,
+        "ci_by_repo": [
+          0.1496,
+          0.249
+        ],
+        "mean_of_repos": 0.0942,
+        "repos_with_any": 18,
+        "repo_share": 0.3529,
+        "repo_ci": [
+          0.2363,
+          0.4901
+        ]
+      },
+      "has neither key nor lookup": {
+        "tools": 98,
+        "share": 0.1445,
+        "ci_by_repo": [
+          0.0887,
+          0.2328
+        ],
+        "mean_of_repos": 0.2801,
+        "repos_with_any": 24,
+        "repo_share": 0.4706,
+        "repo_ci": [
+          0.3405,
+          0.6048
+        ]
+      },
+      "has any annotation": {
+        "tools": 341,
+        "share": 0.5029,
+        "ci_by_repo": [
+          0.1852,
+          0.7096
+        ],
+        "mean_of_repos": 0.3066,
+        "repos_with_any": 19,
+        "repo_share": 0.3725,
+        "repo_ci": [
+          0.2532,
+          0.5097
+        ]
+      },
+      "declares idempotentHint": {
+        "tools": 76,
+        "share": 0.1121,
+        "ci_by_repo": [
+          0.0438,
+          0.2363
+        ],
+        "mean_of_repos": 0.2327,
+        "repos_with_any": 15,
+        "repo_share": 0.2941,
+        "repo_ci": [
+          0.1871,
+          0.43
+        ]
+      },
+      "claims idempotentHint: true": {
+        "tools": 44,
+        "share": 0.0649,
+        "ci_by_repo": [
+          0.0207,
+          0.1397
+        ],
+        "mean_of_repos": 0.1033,
+        "repos_with_any": 11,
+        "repo_share": 0.2157,
+        "repo_ci": [
+          0.1249,
+          0.3463
+        ]
+      },
+      "declares destructiveHint": {
+        "tools": 218,
+        "share": 0.3215,
+        "ci_by_repo": [
+          0.1552,
+          0.5352
+        ],
+        "mean_of_repos": 0.2875,
+        "repos_with_any": 19,
+        "repo_share": 0.3725,
+        "repo_ci": [
+          0.2532,
+          0.5097
+        ]
+      }
+    },
+    "idempotent_claims_read": {
+      "supported": 43,
+      "unclear": 1
+    },
+    "keyed_tools_that_claim_idempotent": [
+      2,
+      12
+    ],
+    "removal_tools_claiming_not_destructive": 1,
+    "write_tools_claiming_read_only": 0
+  },
+  "top": {
+    "repos": 30,
+    "repos_with_tools": 22,
+    "tools": 3062,
+    "repos_with_writes": 21,
+    "write_tools": 1156,
+    "largest_repo_share_of_writes": 0.52,
+    "measures": {
+      "accepts an idempotency key": {
+        "tools": 14,
+        "share": 0.0121,
+        "ci_by_repo": [
+          0.0036,
+          0.0187
+        ],
+        "mean_of_repos": 0.0211,
+        "repos_with_any": 4,
+        "repo_share": 0.1905,
+        "repo_ci": [
+          0.0767,
+          0.4
+        ]
+      },
+      "has a lookup tool (upper bound)": {
+        "tools": 1058,
+        "share": 0.9152,
+        "ci_by_repo": [
+          0.7268,
+          0.9666
+        ],
+        "mean_of_repos": 0.7067,
+        "repos_with_any": 18,
+        "repo_share": 0.8571,
+        "repo_ci": [
+          0.6536,
+          0.9502
+        ]
+      },
+      "has an undo tool": {
+        "tools": 320,
+        "share": 0.2768,
+        "ci_by_repo": [
+          0.1615,
+          0.3397
+        ],
+        "mean_of_repos": 0.1505,
+        "repos_with_any": 14,
+        "repo_share": 0.6667,
+        "repo_ci": [
+          0.4537,
+          0.8281
+        ]
+      },
+      "has neither key nor lookup": {
+        "tools": 98,
+        "share": 0.0848,
+        "ci_by_repo": [
+          0.0335,
+          0.2743
+        ],
+        "mean_of_repos": 0.2933,
+        "repos_with_any": 14,
+        "repo_share": 0.6667,
+        "repo_ci": [
+          0.4537,
+          0.8281
+        ]
+      },
+      "has any annotation": {
+        "tools": 764,
+        "share": 0.6609,
+        "ci_by_repo": [
+          0.1387,
+          0.9405
+        ],
+        "mean_of_repos": 0.4973,
+        "repos_with_any": 13,
+        "repo_share": 0.619,
+        "repo_ci": [
+          0.4088,
+          0.7925
+        ]
+      },
+      "declares idempotentHint": {
+        "tools": 667,
+        "share": 0.577,
+        "ci_by_repo": [
+          0.043,
+          0.8876
+        ],
+        "mean_of_repos": 0.2674,
+        "repos_with_any": 10,
+        "repo_share": 0.4762,
+        "repo_ci": [
+          0.2834,
+          0.6763
+        ]
+      },
+      "claims idempotentHint: true": {
+        "tools": 370,
+        "share": 0.3201,
+        "ci_by_repo": [
+          0.017,
+          0.5012
+        ],
+        "mean_of_repos": 0.1415,
+        "repos_with_any": 8,
+        "repo_share": 0.381,
+        "repo_ci": [
+          0.2075,
+          0.5912
+        ]
+      },
+      "declares destructiveHint": {
+        "tools": 731,
+        "share": 0.6324,
+        "ci_by_repo": [
+          0.1116,
+          0.9214
+        ],
+        "mean_of_repos": 0.4473,
+        "repos_with_any": 12,
+        "repo_share": 0.5714,
+        "repo_ci": [
+          0.3655,
+          0.7553
+        ]
+      }
+    },
+    "idempotent_claims_read": {
+      "not read": 311,
+      "supported": 55,
+      "unclear": 4
+    },
+    "keyed_tools_that_claim_idempotent": [
+      6,
+      14
+    ],
+    "removal_tools_claiming_not_destructive": 6,
+    "write_tools_claiming_read_only": 0
+  },
+  "rule_check": {
+    "write": {
+      "checked": 100,
+      "right_when_yes": "28/30",
+      "found": "28/30"
+    },
+    "lookup": {
+      "checked": 47,
+      "right_when_yes": "36/41",
+      "found": "36/37"
+    },
+    "undo": {
+      "checked": 47,
+      "right_when_yes": "7/8",
+      "found": "7/11"
+    }
+  },
+  "frame": {
+    "run_date": "2026-12-28",
+    "registry_servers": 108612,
+    "distinct_github_repos": 47297,
+    "resolved_repos": 41147,
+    "eligible_repos": 29109,
+    "sampled": 150,
+    "download_failed": 0,
+    "no_source_files": 1
+  }
+}

@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { wilson } from "../bench/run.ts";
-import { FAULTS, KINDS, trial, type Fault, type Strategy } from "../bench/sim.ts";
+import { byFault, census, cost, summary } from "../bench/table.ts";
+import { BOUND_MS } from "../bench/contracts.ts";
+import { FAULTS, KINDS, rng, trial, type Fault, type Strategy } from "../bench/sim.ts";
 import type { Kind } from "../bench/provider.ts";
 
 const N = 40;
@@ -37,6 +40,26 @@ test("known limits really fail, so the results can't hide them", async () => {
 
 test("hashing exact arguments misses reworded re-plans", async () => {
   assert.ok((await tally("exact_args_ledger", "key", "agent_replan")).dup > 0);
+});
+
+test("on a lookup-only provider, every duplicate comes from a provider that broke its own time limit", async () => {
+  for (const f of ["late_commit", "stale_read"] as const) for (let i = 0; i < 200; i++) {
+    const seed = 50_000 + i, r = rng(seed);
+    for (let k = 0; k < 4; k++) r(); // amount, order, coin, gap
+    const late = r(), lag = r(), delay = 5_000 * 120 ** late, unseen = 1_000 * 600 ** lag;
+    const broke = f === "late_commit" ? delay + 100 > BOUND_MS : unseen + 100 > BOUND_MS;
+    // Within a second of the limit, either outcome is a matter of simulated network time.
+    if (Math.abs((f === "late_commit" ? delay : unseen) - BOUND_MS) < 1_000) continue;
+    assert.equal((await trial("intent_ledger", "lookup", f, seed)).excess > 0, broke, `${f} ${seed}`);
+  }
+});
+
+test("the README shows the tables that the data gives", () => {
+  const readme = readFileSync("README.md", "utf8").replaceAll("\r\n", "\n"), detail = readFileSync("docs/benchmark.md", "utf8").replaceAll("\r\n", "\n");
+  assert.ok(readme.includes(summary()), "results table");
+  assert.ok(readme.includes(census()), "census table");
+  for (const k of KINDS) assert.ok(detail.includes(byFault(k)), k);
+  assert.ok(detail.includes(cost()), "cost table");
 });
 
 test("Wilson intervals match known values", () => {
