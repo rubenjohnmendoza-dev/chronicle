@@ -45,7 +45,7 @@ export class Provider {
   }
 
   tools() {
-    const props = { amount: { type: ["number", "string"] }, note: { type: "string" }, ...(this.kind === "key" ? { idempotency_key: { type: "string" } } : {}) };
+    const props = { amount: { type: ["number", "string"] }, note: { type: "string" }, ...(this.kind === "key" ? { idempotency_key: { type: "string", description: "Optional. A repeat with the same key is not applied twice." } } : {}) };
     return [
       { name: "issue_refund", description: "Refund an order.", inputSchema: { type: "object" as const, properties: { order_id: { type: "string" }, ...props }, required: ["order_id", "amount"] } },
       { name: "credit_order", description: "Credit an order.", inputSchema: { type: "object" as const, properties: { order_ref: { type: "string" }, ...props }, required: ["order_ref", "amount"] } },
@@ -60,12 +60,15 @@ if (import.meta.main) {
   const p = new Provider(kind);
   if (existsSync(file)) for (const l of readFileSync(file, "utf8").split("\n").filter(Boolean)) p.effects.push(JSON.parse(l) as Effect);
   p.onEffect = (e) => appendFileSync(file, JSON.stringify(e) + "\n");
+  let writes = 0;
   const s = new Server({ name: `refunds-${kind}`, version: "1.0.0" }, { capabilities: { tools: {} } });
   s.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: p.tools() as never }));
   s.setRequestHandler(CallToolRequestSchema, async (r) => {
+    // Test hooks for the first write of this run: never answer, either after acting on it or without acting on it.
+    const first = r.params.name !== "find_refunds" && ++writes === 1;
+    if (first && hangOn === "drop-first-write") await new Promise(() => {});
     const out = p.handle(r.params.name, (r.params.arguments ?? {}) as Args);
-    // Test hook: commit the first effect of this run, then never answer.
-    if (hangOn === "hang-first-write" && r.params.name !== "find_refunds" && p.calls === 1) await new Promise(() => {});
+    if (first && hangOn === "hang-first-write") await new Promise(() => {});
     return out;
   });
   await s.connect(new StdioServerTransport());
